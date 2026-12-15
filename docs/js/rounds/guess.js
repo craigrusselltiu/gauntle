@@ -3,9 +3,9 @@ import { h, heading, image, km, list, picker, tryScore } from "../ui.js";
 
 // Runs the shared part: guesses, skips, the score and replaying saved moves.
 // `draw(moves, over)` shows the clues; `row(guess)` is how a guess is listed.
-function clues({ root, ctx, answer, tries, names, placeholder, draw, row, skip = true, icon, below }) {
+function clues({ root, ctx, answer, tries, names, also, placeholder, draw, row, skip = true, icon, below }) {
   const log = h("ul.guesses"), left = h("p.left", { role: "status" });
-  const form = picker({ names, placeholder, icon, onpick: (n) => { ctx.move(n); step(); }, onskip: skip && (() => { ctx.move(null); step(); }) });
+  const form = picker({ names, also, placeholder, icon, onpick: (n) => { ctx.move(n); step(); }, onskip: skip && (() => { ctx.move(null); step(); }) });
   root.append(...[form, left, below || log].filter(Boolean));
   let seen = 0;
   function step() {
@@ -24,6 +24,8 @@ function clues({ root, ctx, answer, tries, names, placeholder, draw, row, skip =
   }
   step();
 }
+// A picture that fails tries again by itself, because the clock is running.
+const again = (e) => setTimeout((img) => { img.src = img.src; }, 2000, e.target);
 const plainRow = (answer) => (g) => h(`li${g === answer ? ".good" : ".miss"}`, g || "Skipped");
 
 const champIcon = (id) => `https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/${id}.png`;
@@ -31,6 +33,7 @@ export const champ = {
   name: "Champion",
   rule: "Name the League of Legends champion in eight tries. Each guess is compared with the answer. Green matches, amber partly matches, and an arrow says the answer came out later (↑) or earlier (↓).",
   reveal: (p) => p.a,
+  warm: () => list("champs"),
   async play(root, p, ctx) {
     const all = await list("champs"), by = Object.fromEntries(all.map((c) => [c.name, c])), goal = by[p.a];
     const cols = [["Gender", "gender"], ["Lane", "pos"], ["Species", "species"], ["Resource", "resource"], ["Range", "range"], ["Region", "region"], ["Year", "year"]];
@@ -60,10 +63,10 @@ export const poke = {
   name: "Silhouette",
   rule: "Name the Pokemon from its shadow in six tries. Each miss or skip gives a hint: generation, then type, then the first letter.",
   reveal: (p) => p.a,
-  warm: (p) => image(`${SPRITES}/${p.id}.png`),
+  warm: (p) => [image(`${SPRITES}/${p.id}.png`), list("pokemon")],
   async play(root, p, ctx) {
     const all = await list("pokemon");
-    const img = h("img", { src: `${SPRITES}/${p.id}.png`, alt: "A Pokemon in silhouette", draggable: "false" }), hints = h("p.hints", { role: "status" });
+    const img = h("img", { src: `${SPRITES}/${p.id}.png`, alt: "A Pokemon in silhouette", draggable: "false", onerror: again }), hints = h("p.hints", { role: "status" });
     const open = [`Generation ${p.gen}`, `${p.types.map(cap).join(" and ")} type`, `Starts with ${p.a[0]}`];
     root.append(h("div.shadow", img), hints);
     clues({
@@ -79,7 +82,7 @@ export const poke = {
 // Screenshot rounds: five pictures, hardest first, then a written hint.
 const shots = (file, placeholder) => async function play(root, p, ctx) {
   const names = await list(file);
-  const img = h("img", { alt: "Picture to identify" }), strip = h("div.strip"), hint = h("p.hints", { role: "status" });
+  const img = h("img", { alt: "Picture to identify", onerror: again }), strip = h("div.strip"), hint = h("p.hints", { role: "status" });
   root.append(h("div.screen", img), strip, hint);
   const credit = p.url && h("p.credit", h("a", { href: p.url, target: "_blank", rel: "noopener" }, "Stills from TVmaze"));
   const look = (i) => { img.src = p.shots[i]; [...strip.children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j))); };
@@ -97,18 +100,19 @@ const shots = (file, placeholder) => async function play(root, p, ctx) {
 export const game = {
   name: "Screenshot",
   rule: "Name the video game. Five screenshots, from tricky to telling, then a written hint. Every wrong guess or skip opens the next one.",
-  reveal: (p) => p.a, warm: (p) => p.shots.map((s) => image(s)), play: shots("games", "Type a game"),
+  reveal: (p) => p.a, warm: (p) => [...p.shots.map((s) => image(s)), list("games")], play: shots("games", "Type a game"),
 };
 export const show = {
   name: "Episode Still",
   rule: "Name the TV show. Five stills, from tricky to telling, then a written hint. Every wrong guess or skip opens the next one.",
-  reveal: (p) => p.a, warm: (p) => p.shots.map((s) => image(s)), play: shots("shows", "Type a show"),
+  reveal: (p) => p.a, warm: (p) => [...p.shots.map((s) => image(s)), list("shows")], play: shots("shows", "Type a show"),
 };
 
 export const cast = {
   name: "Cast List",
   rule: "Name the film from its cast. The smaller names come first. Every wrong guess or skip adds the next one, and the director comes last.",
   reveal: (p) => p.a,
+  warm: () => list("films"),
   async play(root, p, ctx) {
     const names = await list("films"), bill = h("ol.bill", { role: "status" }), hint = h("p.hints", { role: "status" });
     root.append(bill, hint);
@@ -128,6 +132,7 @@ export const shape = {
   name: "Borders",
   rule: "Name the country from its outline in six tries. North is up. Each miss tells you how far away the answer is, and which way.",
   reveal: (p) => p.a,
+  warm: () => list("countries"),
   async play(root, p, ctx) {
     const all = await list("countries"), at = Object.fromEntries(all.map(([n, ...xy]) => [n, xy])), goal = at[p.a];
     const svg = document.createElementNS(SVG, "svg"), path = document.createElementNS(SVG, "path");
@@ -138,7 +143,7 @@ export const shape = {
     svg.append(path);
     root.append(h("div.outline", svg));
     clues({
-      root, ctx, answer: p.a, tries: 6, names: all.map((c) => c[0]), placeholder: "Type a country", skip: false, draw() {},
+      root, ctx, answer: p.a, tries: 6, names: all.map((c) => c[0]), also: Object.fromEntries(all.map((c) => [c[0], c[3]])), placeholder: "Type a country", skip: false, draw() {},
       row: (g) => g === p.a ? h("li.good", g)
         : h("li.miss", g, h("span", `${(Math.round(km(at[g], goal) / 10) * 10).toLocaleString("en")} km ${WAYS[heading(at[g], goal)]}`)),
     });

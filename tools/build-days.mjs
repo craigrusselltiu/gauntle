@@ -39,7 +39,7 @@ const allowed = [...new Set([...text("tools/cache/enable.txt").split(/\s+/).filt
 
 // Countries: Natural Earth gives shape and label point; countries.txt ranks them by how readily people name them.
 const fame = lines("countries").join(";").split(";");
-const ALIASES = { "United States of America": ["United States", "USA", "US", "America"], "United Kingdom": ["UK", "Great Britain", "England"], "Czechia": ["Czech Republic"], "Myanmar": ["Burma"], "Ivory Coast": ["Cote d'Ivoire"], "Democratic Republic of the Congo": ["DR Congo", "DRC", "Congo Kinshasa"], "Republic of the Congo": ["Congo", "Congo Brazzaville"], "eSwatini": ["Eswatini", "Swaziland"], "East Timor": ["Timor-Leste", "Timor Leste"], "Cabo Verde": ["Cape Verde"], "North Macedonia": ["Macedonia"], "United Arab Emirates": ["UAE", "Emirates"], "Vatican": ["Vatican City", "Holy See"], "The Bahamas": ["Bahamas"], "Gambia": ["The Gambia"], "Turkey": ["Turkiye"], "Netherlands": ["Holland"], "United Republic of Tanzania": ["Tanzania"], "Republic of Serbia": ["Serbia"], "Federated States of Micronesia": ["Micronesia"], "São Tomé and Principe": ["Sao Tome and Principe", "Sao Tome"], "Bosnia and Herzegovina": ["Bosnia"], "Trinidad and Tobago": ["Trinidad"], "Antigua and Barbuda": ["Antigua"], "Papua New Guinea": ["PNG"], "Saudi Arabia": ["KSA"], "New Zealand": ["NZ", "Aotearoa"] };
+const ALIASES = { "United States of America": ["United States", "USA", "US", "America"], "United Kingdom": ["UK", "Great Britain", "Britain", "England"], "Saint Lucia": ["St Lucia"], "Saint Kitts and Nevis": ["St Kitts and Nevis", "St Kitts", "Saint Kitts"], "Saint Vincent and the Grenadines": ["St Vincent and the Grenadines", "St Vincent", "Saint Vincent"], "Czechia": ["Czech Republic"], "Myanmar": ["Burma"], "Ivory Coast": ["Cote d'Ivoire"], "Democratic Republic of the Congo": ["Democratic Republic of Congo", "DR Congo", "DRC", "Congo Kinshasa"], "Republic of the Congo": ["Congo", "Congo Brazzaville"], "eSwatini": ["Eswatini", "Swaziland"], "East Timor": ["Timor-Leste", "Timor Leste"], "Cabo Verde": ["Cape Verde"], "North Macedonia": ["Macedonia"], "United Arab Emirates": ["UAE", "Emirates"], "Vatican": ["Vatican", "Holy See"], "The Bahamas": ["Bahamas"], "Gambia": ["The Gambia"], "Turkey": ["Turkiye"], "Netherlands": ["Holland"], "United Republic of Tanzania": ["Tanzania"], "Republic of Serbia": ["Serbia"], "Federated States of Micronesia": ["Micronesia"], "São Tomé and Principe": ["Sao Tome and Principe", "Sao Tome"], "Bosnia and Herzegovina": ["Bosnia"], "Trinidad and Tobago": ["Trinidad"], "Antigua and Barbuda": ["Antigua"], "Papua New Guinea": ["PNG"], "Saudi Arabia": ["KSA"], "New Zealand": ["NZ", "Aotearoa"] };
 const RENAME = { "United States of America": "United States", "United Republic of Tanzania": "Tanzania", "Republic of Serbia": "Serbia", "eSwatini": "Eswatini", "Vatican": "Vatican City", "Federated States of Micronesia": "Micronesia", "São Tomé and Principe": "Sao Tome and Principe", "The Bahamas": "Bahamas", "Cabo Verde": "Cape Verde" };
 const KEEP = new Set(["United States of America", "United Kingdom", "New Zealand", "Netherlands", "France", "Finland", "Denmark", "China", "Australia", "Kazakhstan", "Cuba", "Israel", "Kosovo", "Palestine"]);
 const CONTINENT = { Mauritius: "Africa", Seychelles: "Africa", Maldives: "Asia" };
@@ -78,9 +78,16 @@ const PROPER = [["us president", "US president"], ["us state", "US state"], ["ha
 const proper = (s) => PROPER.reduce((t, [a, b]) => t.replace(a, b), s);
 const bases = ["lists1", "lists2", "lists3"].flatMap(lines).map((l) => {
   const [what, list] = l.split(" | ");
-  const seen = new Set();
-  return { what, answers: list.split(";").map((a) => a.split("=").map((x) => x.trim())).filter((a) => !seen.has(a[0]) && seen.add(a[0])) };
+  return { what, answers: list.split(";").map((a) => a.split("=").map((x) => x.trim())) };
 });
+// A wide prompt also takes what the narrow ones take, at its obscure end.
+const answersTo = (what) => bases.find((b) => b.what === what).answers;
+answersTo("an animal").push(...["a bird", "a sea creature", "an insect or creepy-crawly"].flatMap(answersTo));
+answersTo("a film with a one-word title").push(...["a horror film", "a romantic comedy", "a tom cruise film", "a marvel film", "a disney animated film (not pixar)"].flatMap(answersTo).filter((a) => !a[0].includes(" ")));
+for (const b of bases) {
+  const seen = new Set();
+  b.answers = b.answers.filter((a) => { const fresh = !seen.has(norm(a[0])); for (const x of a) seen.add(norm(x)); return fresh; });
+}
 const named = (c) => [c.name, ...c.alias];
 bases.push({ what: "a country", answers: countries.map(named) });
 for (const [where, label] of [["Africa", "in Africa"], ["Europe", "in Europe"], ["Asia", "in Asia"], ["North America", "in North or Central America or the Caribbean"]]) {
@@ -90,17 +97,18 @@ const plain = [], lettered = [];
 for (const b of bases) {
   plain.push({ q: `Name ${proper(b.what)}`, base: b.what, a: b.answers });
   if (b.plainOnly || NO_LETTERS.has(b.what)) continue;
-  // An answer belongs to every letter one of its names starts with, under those names only.
+  // An answer belongs to every letter one of its names starts with, under those names only. A letter
+  // that only fits another name ranks lower: few people reach for "Clark Kent" before "Captain America".
   const groups = {};
-  for (const a of b.answers) {
+  b.answers.forEach((a, i) => {
     const under = {};
     for (const name of a) (under[norm(name).replace(/^(the|a|an) /, "")[0].toUpperCase()] ||= []).push(name);
-    for (const [letter, names] of Object.entries(under)) (groups[letter] ||= []).push(names);
-  }
-  for (const [letter, a] of Object.entries(groups)) if (a.length >= 7 && /[A-Z]/.test(letter)) lettered.push({ q: `Name ${proper(b.what)} starting with ${letter}`, base: b.what, a });
+    for (const [letter, names] of Object.entries(under)) (groups[letter] ||= []).push({ names, at: i + (names[0] === a[0] ? 0 : b.answers.length * 0.3) });
+  });
+  for (const [letter, a] of Object.entries(groups)) if (a.length >= 7 && /[A-Z]/.test(letter)) lettered.push({ q: `Name ${proper(b.what)} starting with ${letter}`, base: b.what, a: a.sort((x, y) => x.at - y.at).map((x) => x.names) });
 }
 for (const ch of "ZXWVFKJY") {
-  const a = countries.filter((c) => c.name.toUpperCase().includes(ch)).map(named);
+  const a = countries.filter((c) => c.name.toUpperCase().includes(ch)).map((c) => named(c).filter((x) => x.toUpperCase().includes(ch)));
   if (a.length >= 5) lettered.push({ q: `Name a country with ${"XF".includes(ch) ? "an" : "a"} ${ch} in its name`, base: "a country", a });
 }
 
@@ -134,6 +142,7 @@ for (const [id, list] of Object.entries(cache("mcrec"))) {
     if (!r.inShape || !r.inShape.flat().every((i) => i == null || PALETTE.includes(itemName[i]))) continue;
     const grid = Array(9).fill(-1);
     r.inShape.forEach((row, y) => row.forEach((i, x) => { if (i != null) grid[y * 3 + x] = PALETTE.indexOf(itemName[i]); }));
+    while ([0, 3, 6].every((i) => grid[i] < 0)) { grid.shift(); grid.push(-1); }
     recipes.push({ name: nice(itemName[id]), grid });
     break;
   }
@@ -141,12 +150,14 @@ for (const [id, list] of Object.entries(cache("mcrec"))) {
 const CRAFT_SOLO = /^(Chest|Furnace|Crafting table|Ladder|Bucket|Bowl|Glass bottle|Shears|Minecart|Cauldron|Iron door|Iron bars|Bread|Wooden boat|(Iron|Golden|Diamond|Leather) (helmet|chestplate|leggings|boots))$/;
 const craftable = recipes.filter((r) => new Set(r.grid.filter((i) => i >= 0)).size > 1 || CRAFT_SOLO.test(r.name));
 
-// Screenshots.
+// Screenshots. The stores list some PC ports by their port date, and some shows by who streams them now.
+const FIRST = { "Counter-Strike 2": 2023, "Horizon Zero Dawn": 2017, "Dragon Age: Inquisition": 2014, "Titanfall 2": 2016, "Ghost of Tsushima": 2020, "Valheim": 2021, "Red Dead Redemption 2": 2018, "Destiny 2": 2017, "Final Fantasy VII Remake": 2020, "Alan Wake": 2010, "Control": 2019, "Metro Exodus": 2019, "Mirror's Edge": 2008, "Apex Legends": 2019, "Batman: Arkham City": 2011, "Limbo": 2010, "The Last of Us Part I": 2022, "Age of Empires II": 1999 };
+const NETWORK = { Community: "NBC", "Twin Peaks": "ABC", "Arrested Development": "Fox", "Brooklyn Nine-Nine": "Fox", Scrubs: "NBC" };
 const skip = pairs("games-skip"), gameData = cache("games");
 const games = lines("games").map((l) => l.split(" | ")[0]).filter((n) => skip[n] !== "all").map((n) => {
   const bad = (skip[n] || "").split(",").map(Number).filter((x) => skip[n]);
   const g = gameData[n], shots = g.shots.filter((_, i) => !bad.includes(i)).slice(0, 5).reverse();
-  return { a: n, shots, hint: `${g.genre || "Game"}, by ${g.by}. Released ${(g.year || "").match(/\d{4}/)?.[0]}.` };
+  return { a: n, shots, hint: `${g.genre || "Game"}, by ${g.by.replace(/\.$/, "")}. Released ${FIRST[n] || (g.year || "").match(/\d{4}/)?.[0]}.` };
 }).filter((g) => g.shots.length === 5 || console.log("too few shots", g.a));
 const allGames = [...new Set([...lines("games").map((l) => l.split(" | ")[0]), ...lines("games-decoys")])].sort();
 
@@ -154,7 +165,7 @@ const picks = pairs("shows-picks"), showData = cache("shows");
 const showName = (n) => n === "La casa de papel" ? "Money Heist" : n;
 const shows = Object.entries(picks).map(([n, p]) => ({
   a: showName(n), shots: p.split(",").map((i) => showData[n].eps[i][2].replace("http:", "https:")),
-  hint: `${showData[n].genre || "Series"} on ${showData[n].network}, from ${showData[n].year}.`, url: showData[n].url,
+  hint: `${showData[n].genre || "Series"} on ${NETWORK[n] || showData[n].network}, from ${showData[n].year}.`, url: showData[n].url,
 }));
 const allShows = [...new Set([...shows.map((s) => s.a), ...lines("shows-decoys")])].sort();
 
@@ -162,7 +173,7 @@ const films = lines("films").map((l) => { const [a, year, by, cast] = l.split(" 
 const allFilms = [...new Set([...films.map((f) => f.a), ...lines("films-decoys")])].sort();
 
 // Songs.
-const songData = cache("songs");
+const songData = JSON.parse(text("tools/cache/songs.json").replaceAll("JA\u0178-Z", "JAY-Z"));
 const songs = lines("songs").filter((l) => songData[l]).map((l) => { const [t, by] = l.split(" | "), s = songData[l]; return { a: `${t} - ${s.artist}`, by: s.artist, key: by, id: s.id, url: s.url, start: s.start, art: s.art, link: s.link.split("&uo")[0] }; });
 const allSongs = lines("songs").map((l) => songData[l] ? `${l.split(" | ")[0]} - ${songData[l].artist}` : l.replace(" | ", " - ")).sort();
 
@@ -215,10 +226,11 @@ const make = {
 };
 
 let lastThird, lastFifth, lastArtist;
+const lastAsked = {};
 const days = [];
 for (let n = 1; n <= BAKED; n++) {
   const common = coin() < 0.5, used = new Set();
-  const prompt = (from) => { const p = from((x) => !used.has(x.base)); used.add(p.base); return { q: p.q, a: p.a }; };
+  const prompt = (from) => { const p = from((x) => !used.has(x.base) && !(n - lastAsked[x.q] < 14)); used.add(p.base); lastAsked[p.q] = n; return { q: p.q, a: p.a }; };
   const open = common ? 3 : 2;
   const prompts = shuffle([...Array(7)].map((_, i) => prompt(i < open ? deal.plain : deal.lettered)), mixer);
   lastThird = deal.third((m) => m !== lastThird);
@@ -240,7 +252,7 @@ save("champs", champs);
 save("pokemon", cache("pokemon").map((p) => [p.name, p.gen, p.types.join("/")]));
 save("recipes", { palette: PALETTE.map(nice), recipes: recipes.map((r) => [r.name, r.grid]) });
 save("games", allGames); save("shows", allShows); save("films", allFilms); save("songs", allSongs);
-save("countries", countries.map((c) => [c.name, c.lat, c.lng]).sort((a, b) => a[0] < b[0] ? -1 : 1));
+save("countries", countries.map((c) => [c.name, c.lat, c.lng, c.alias]).sort((a, b) => a[0] < b[0] ? -1 : 1));
 
 const count = (i) => days.reduce((o, d) => (o[d[i].m] = (o[d[i].m] || 0) + 1, o), {});
 console.log({ words: words.length, plain: plain.length, lettered: lettered.length, champs: champs.length, craftable: craftable.length, recipes: recipes.length, games: games.length, shows: shows.length, films: films.length, songs: songs.length, places: places.length, shaped: shaped.length, grids: grids.length, events: events.length, countries: countries.length });

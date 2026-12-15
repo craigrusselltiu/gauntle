@@ -32,7 +32,7 @@ Add `?day=12` to open another day (localhost only).
 
 1. Zip the contents of `docs`, so that `index.html` is at the top of the zip.
 2. Make a new project on itch.io, set **Kind of project** to **HTML**, upload the zip and tick **This file will be played in the browser**.
-3. Set the frame to 1060 by 900, and turn on **Mobile friendly** and the **Fullscreen button**.
+3. Set the frame to 1060 by 900, and turn on **Enable scrollbars**, **Mobile friendly** and the **Fullscreen button**.
 
 Duel links made on itch.io open the GitHub Pages site. Players on either one can duel each other. Someone who wants to stay on itch.io can paste the link into the duel box there.
 

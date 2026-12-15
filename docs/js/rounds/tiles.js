@@ -74,6 +74,7 @@ export const word = {
   name: "Five Letters",
   rule: "Find the five-letter word in six tries. Green is the right letter in the right place. Amber is in the word but elsewhere.",
   reveal: (p) => p.a.toUpperCase(),
+  warm: () => list("words"),
   async play(root, p, ctx) {
     const known = new Set((await list("words")).match(/.{5}/g));
     board({ root, ctx, answer: p.a, keys: ["qwertyuiop", "asdfghjkl", "zxcvbnm"], valid: (w) => known.has(w), invalid: "Not in the word list", short: "Five letters needed", show: (c) => c.toUpperCase() });
@@ -98,5 +99,5 @@ export const sum = {
   name: "Equation",
   rule: "Find the hidden calculation in six tries. It is eight characters long with the equals sign, and every guess must be true. Multiply and divide come before add and subtract.",
   reveal: (p) => [...p.a].map(sign).join(""),
-  play: (root, p, ctx) => board({ root, ctx, answer: p.a, keys: ["1234567890", "+-*/="], valid: balanced, invalid: "That calculation is not true", short: "Use all eight characters", show: sign }),
+  play: (root, p, ctx) => board({ root, ctx, answer: p.a, keys: ["1234567890", "+-*/="], valid: balanced, invalid: "It must be true, with one plain number after the equals sign", short: "Use all eight characters", show: sign }),
 };

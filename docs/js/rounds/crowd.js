@@ -29,10 +29,10 @@ function round(rare) {
       drawTrack(k);
       const input = h("input", { type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": q.q, enterkeyhint: "go" });
       const note = h("p.note", { role: "status" }), bar = h("i"), left = h("b");
-      const settle = (i) => {
+      const settle = (i, late) => {
         clearInterval(tick);
         ctx.move({ i, ms: Math.min(SECONDS * 1000, Date.now() - shown) });
-        show(k);
+        show(k, late);
       };
       const form = h("form.picker", { onsubmit: (e) => {
         e.preventDefault();
@@ -50,7 +50,7 @@ function round(rare) {
       const step = () => {
         const ms = SECONDS * 1000 - (Date.now() - shown);
         if (!panel.isConnected) return clearInterval(tick);
-        if (ms <= 0) return settle(-1);
+        if (ms <= 0) return settle(-1, true);
         bar.style.transform = `scaleX(${ms / SECONDS / 1000})`;
         left.parentNode.classList.toggle("low", ms < 6000);
         left.textContent = Math.ceil(ms / 1000);
@@ -59,7 +59,7 @@ function round(rare) {
       step();
     }
 
-    function show(k) {
+    function show(k, late) {
       const q = p.p[k], n = q.a.length, { i } = settled()[k], end = k === p.p.length - 1;
       drawTrack(k);
       const best = rare ? q.a.slice(-4).reverse() : q.a.slice(0, 5);
@@ -70,7 +70,8 @@ function round(rare) {
         rare ? h("div.depth", ZONES.map(([, name, pts]) => h(`div${i >= 0 && zone(i, n)[1] === name ? ".here" : ""}`, h("span", name), h("b", String(pts))))) : "",
         h("p.best", h("strong", rare ? "Deepest: " : "Top answers: "), best.map((a) => title(a[0])).join(", ")),
         next);
-      next.focus({ preventScroll: true });
+      // Someone still typing at the buzzer should not press the button by accident.
+      setTimeout(() => next.focus({ preventScroll: true }), late ? 800 : 0);
     }
 
     function done() {

@@ -20,7 +20,7 @@ const secret = etc.hexToBytes(me), pubkey = hex(schnorr.getPublicKey(secret));
 let rooms = load("rooms", []);
 const live = {}; // code -> { id, key, people: { pk: { name, joined } } }
 const sockets = new Map();
-let changed = () => {}, current = () => null;
+let changed = () => {}, current = () => [];
 
 const keep = () => save("rooms", rooms);
 async function open(room) {
@@ -42,7 +42,8 @@ export function create() {
 }
 export function join(code) {
   let room = rooms.find((r) => r.code === code);
-  if (!room) { room = { code, joined: Date.now(), rival: null, days: {} }; rooms = [room, ...rooms]; keep(); }
+  // Coming back after leaving takes the same seat again.
+  if (!room) { room = { code, joined: load(`joined:${code}`, Date.now()), rival: null, days: {} }; save(`joined:${code}`, room.joined); rooms = [room, ...rooms]; keep(); }
   start();
   return room;
 }
@@ -52,7 +53,8 @@ export function leave(code) {
   subscribe();
 }
 
-// `state` returns what to tell the rival: { name, day, rounds: [[score, ms]], on }.
+// `state` lists what to tell the rival, one { name, day, rounds: [[score, ms]], on } per day. It is passed
+// true when a connection has just opened.
 export function begin(state, onchange) {
   current = state; changed = onchange;
   start();
@@ -64,15 +66,25 @@ function start() {
   publish();
 }
 
+let was = false;
+const flip = () => { if (online() !== was) { was = !was; changed(); } };
 function connect(url, wait) {
   const ws = new WebSocket(url);
   sockets.set(url, ws);
-  ws.onopen = () => { wait = 1000; subscribe(ws); publish(ws); changed(); };
+  ws.onopen = () => { wait = 1000; subscribe(ws); publish(ws); flip(); };
   ws.onmessage = (m) => { let d; try { d = JSON.parse(m.data); } catch { return; } if (d[0] === "EVENT") receive(d[2]); };
-  ws.onclose = () => { changed(); setTimeout(() => connect(url, Math.min(wait * 2, 60000)), wait); };
+  ws.onclose = () => { flip(); setTimeout(() => connect(url, Math.min(wait * 2, 60000)), wait); };
 }
 // A phone that was asleep may hold dead sockets, so ask again when the page comes back.
 document.addEventListener("visibilitychange", () => { if (!document.hidden && rooms.length) { subscribe(); publish(); } });
+
+// Another tab can join or leave a duel.
+addEventListener("storage", (e) => {
+  if (e.key !== "gauntle:rooms") return;
+  const codes = () => rooms.map((r) => r.code).join(), old = codes();
+  rooms = load("rooms", []);
+  if (codes() !== old) { start(); changed(); }
+});
 
 const send = (message, only) => { for (const ws of only ? [only] : sockets.values()) if (ws.readyState === 1) ws.send(JSON.stringify(message)); };
 
@@ -83,9 +95,7 @@ async function subscribe(only) {
 
 let stamp = 0;
 export async function publish(only) {
-  const now = current();
-  if (!now?.name) return;
-  for (const room of rooms) {
+  for (const now of current(!!only)) for (const room of rooms) {
     if (room.full) continue;
     const { id, key } = await open(room);
     const iv = crypto.getRandomValues(new Uint8Array(12));

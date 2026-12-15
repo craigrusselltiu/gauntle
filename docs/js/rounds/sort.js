@@ -74,8 +74,9 @@ export const order = {
       const el = e.currentTarget;
       el.classList.add("held");
       const move = (m) => {
-        const rows = [...ol.children], i = rows.indexOf(el);
-        const to = rows.findIndex((li) => { const r = li.getBoundingClientRect(); return m.clientY >= r.top && m.clientY < r.bottom; });
+        const rows = [...ol.children], i = rows.indexOf(el), box = (li) => li.getBoundingClientRect();
+        const y = Math.max(box(rows[0]).top, Math.min(m.clientY, box(rows.at(-1)).bottom - 1));
+        const to = rows.findIndex((li) => y >= box(li).top && y < box(li).bottom);
         if (to < 0 || to === i) return;
         now.splice(to, 0, now.splice(i, 1)[0]);
         ol.insertBefore(el, to > i ? rows[to].nextSibling : rows[to]);

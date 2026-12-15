@@ -14,7 +14,7 @@ export const pin = {
   warm: (p) => [image(p.url, true), getLeaflet(), list("world")],
   async play(root, p, ctx) {
     const [L, world] = await Promise.all([getLeaflet(), list("world")]);
-    const view = h("div.pano"), box = h("div.map"), go = h("button.solid", { type: "button", disabled: true, onclick: () => { ctx.move([mine.lat, mine.lng]); end(); } }, "Place your pin");
+    const view = h("div.pano"), box = h("div.map", { role: "application", "aria-label": "Map. Arrows move it, plus and minus zoom, Enter puts the pin in the middle." }), go = h("button.solid", { type: "button", disabled: true, onclick: () => { ctx.move([mine.lat, mine.lng]); end(); } }, "Place your pin");
     root.append(view, box, go);
     look(view, p.url);
 
@@ -34,14 +34,16 @@ export const pin = {
 
     let mine, marker;
     const mark = (at, who) => L.marker(at, { interactive: false, keyboard: false, icon: L.divIcon({ className: `pin ${who}`, iconSize: [18, 18] }) }).addTo(map);
-    map.on("click", (e) => {
+    const place = (at) => {
       if (ctx.moves.length) return;
       marker?.remove();
-      marker = mark(e.latlng, "you");
-      mine = e.latlng.wrap();
+      marker = mark(at, "you");
+      mine = at.wrap();
       go.disabled = false;
       go.textContent = "Lock it in";
-    });
+    };
+    map.on("click", (e) => place(e.latlng));
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === box) place(map.getCenter()); });
     function end() {
       const at = ctx.moves[0], d = km(at, [p.lat, p.lng]);
       // Draw the short way round, even across the date line.

@@ -40,7 +40,7 @@ Split Second plays 0.1, 0.5, 1, 2, 4, 8, then 15 seconds.
 ## Duels
 
 - "Challenge a rival" makes a link, `#vs=<ten character code>`. The first two players to join hold the duel; a third is told it is full.
-- The duel carries on every day and keeps a running series. A player can hold several duels.
+- The duel carries on every day, keeps a running series, and shows how yesterday ended. A player can hold several duels.
 - The higher score wins a round; equal scores draw it. Most rounds won wins the day, then total points, then total time.
 - You see which round your rival is on, but a round's score only once you have finished that round.
 - Each player publishes one note per duel per day to public Nostr relays (kind 30078, replaceable), encrypted with a key derived from the duel code. Nothing else leaves the browser.
@@ -54,7 +54,8 @@ Split Second plays 0.1, 0.5, 1, 2, 4, 8, then 15 seconds.
 | Enter | Submit, choose the highlighted name, or press the next button |
 | Backspace | Delete |
 | Up, Down | Move through suggestions |
-| Arrows | Look around in Pin Drop, once the photo is focused |
+| Arrows | Look around in Pin Drop, or move the map, whichever is focused |
+| Enter on the map | Put the pin in the middle |
 
 ## Local testing
 

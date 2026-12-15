@@ -45,13 +45,13 @@ export const image = (src, cors) => new Promise((ok, no) => {
 // A search box that only accepts names from `names`. Choosing fills the box; a second Enter or the
 // button guesses, so a slip of the finger does not cost a try.
 let pickers = 0;
-export function picker({ names, placeholder, onpick, onskip, skipLabel = "Skip", icon }) {
+export function picker({ names, also = {}, placeholder, onpick, onskip, icon }) {
   const id = `options-${++pickers}`, keys = names.map((n) => [n, norm(n), norm(n).replace(/ /g, "")]);
   let shown = [], at = 0, chosen = null;
   const used = new Set();
   const input = h("input", { type: "text", placeholder, autocomplete: "off", autocapitalize: "off", spellcheck: "false", role: "combobox", "aria-expanded": "false", "aria-controls": id, "aria-label": placeholder, enterkeyhint: "go" });
   const options = h("ul.options", { id, role: "listbox", hidden: true });
-  const go = h("button.solid", { type: "submit", disabled: true }, "Guess");
+  const go = h("button.solid", { type: "submit" }, "Guess");
   const draw = () => {
     options.hidden = !shown.length;
     input.setAttribute("aria-expanded", String(!!shown.length));
@@ -62,19 +62,20 @@ export function picker({ names, placeholder, onpick, onskip, skipLabel = "Skip",
     if (shown.length) input.setAttribute("aria-activedescendant", `${id}-${at}`); else input.removeAttribute("aria-activedescendant");
     options.children[at]?.scrollIntoView({ block: "nearest" });
   };
-  const choose = (n) => { chosen = n; input.value = n; shown = []; go.disabled = false; draw(); input.focus(); };
+  const choose = (n) => { chosen = n; input.value = n; shown = []; draw(); input.focus(); };
   const search = () => {
     const q = norm(input.value), tight = q.replace(/ /g, "");
     chosen = null; at = 0;
     const open = keys.filter(([n]) => !used.has(n));
-    const exact = open.find(([, k]) => k === q);
-    if (exact) chosen = exact[0];
-    shown = !q ? [] : [
+    const exact = open.filter(([, k]) => k === q);
+    if (exact.length === 1) chosen = exact[0][0];
+    shown = !q ? [] : [...new Set([
+      ...exact,
+      ...open.filter(([n]) => also[n]?.some((a) => norm(a) === q)),
       ...open.filter(([, k]) => k.startsWith(q)),
       ...open.filter(([, k]) => !k.startsWith(q) && (" " + k).includes(" " + q)),
       ...open.filter(([, k, t]) => !(" " + k).includes(" " + q) && t.includes(tight)),
-    ].slice(0, 40).map((x) => x[0]);
-    go.disabled = !chosen;
+    ].map((x) => x[0]))].slice(0, 40);
     draw();
   };
   input.oninput = search;
@@ -94,10 +95,10 @@ export function picker({ names, placeholder, onpick, onskip, skipLabel = "Skip",
     if (!chosen) return shake(input);
     const n = chosen;
     used.add(n);
-    input.value = ""; chosen = null; shown = []; go.disabled = true;
+    input.value = ""; chosen = null; shown = [];
     draw();
     onpick(n);
-  } }, h(".field", input, options), go, onskip && h("button.plain", { type: "button", onclick: onskip }, skipLabel));
+  } }, h(".field", input, options), go, onskip && h("button.plain", { type: "button", onclick: onskip }, "Skip"));
   el.use = (n) => used.add(n);
   el.focusInput = () => { if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); };
   return el;

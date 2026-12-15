@@ -19,6 +19,7 @@ export const craft = {
   name: "Crafting Grid",
   rule: "Find the secret Minecraft recipe in eight tries. Pick an ingredient, fill the grid, then craft. Only real recipes use up a try. Green is the right item in the right slot. Amber is in the recipe but elsewhere. Recipes are pushed to the top left before they are compared.",
   reveal: (p) => p.a,
+  warm: () => list("recipes"),
   async play(root, p, ctx) {
     const { palette, recipes } = await list("recipes");
     const sprite = (v) => v >= 0 ? h("span.item", { role: "img", "aria-label": palette[v], title: palette[v], style: `--x:${v % 9};--y:${Math.floor(v / 9)}` }) : "";

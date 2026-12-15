@@ -2,7 +2,7 @@ Paris, France: Paris 19
 London, United Kingdom: London 4
 New York, United States: New York 1
 Reykjavik, Iceland: Reykjavik 23
-Tokyo, Japan: Tokyo 7
+Yokohama, Japan: Tokyo 7
 Rio de Janeiro, Brazil: Rio de Janeiro 0
 Cape Town, South Africa: Cape Town 0
 Auckland, New Zealand: Auckland 18

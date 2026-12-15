@@ -5,15 +5,17 @@ export const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u0
 
 const bare = (s) => norm(s).replace(/^(the|a|an) /, "");
 
-// Edit distance, giving up once it passes `max`.
+// Edit distance with swapped neighbours as one slip, giving up once it passes `max`.
 function distance(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  let before, row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const next = [i];
     for (let j = 1; j <= b.length; j++) {
       next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (before && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
     }
+    before = row;
     row = next;
   }
   return row[b.length];
@@ -35,9 +37,10 @@ export function match(input, answers) {
   if (!max) return -1;
   let best = max + 1;
   forms.forEach((f, i) => f.forEach((x) => {
-    if (x.length < 5) return;
+    // A slip in the first letter is more likely a different word: Zambia is not Gambia.
+    if (x.length < 5 || x[0] !== typed[0]) return;
     const d = distance(typed, x, max);
-    if (d < best) { best = d; at = i; }
+    if (d < best && (d < 2 || x.length >= 9)) { best = d; at = i; }
   }));
   return at;
 }

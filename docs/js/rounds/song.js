@@ -3,8 +3,9 @@ import { h, list, picker, tryScore } from "../ui.js";
 
 const STAGES = [0.1, 0.5, 1, 2, 4, 8, 15];
 let audio;
-// Called from a click, because browsers only let a click turn sound on.
-const wake = () => { audio ||= new AudioContext(); audio.resume(); };
+// Called from a click, because browsers only let a click turn sound on. iPhones mute web audio with the
+// silent switch unless the page says it is a player.
+const wake = () => { if (navigator.audioSession) navigator.audioSession.type = "playback"; audio ||= new AudioContext(); audio.resume(); };
 
 const clips = {};
 async function fetchClip(p) {
@@ -21,7 +22,7 @@ export const song = {
   name: "Split Second",
   rule: "Name the song in seven tries. The first clip lasts a tenth of a second, and every wrong guess or skip makes it longer: 0.5, 1, 2, 4, 8, then 15 seconds. Turn your sound on.",
   reveal: (p) => p.a,
-  warm: clip,
+  warm: (p) => [clip(p), list("songs")],
   start: wake,
   async play(root, p, ctx) {
     const names = await list("songs");
@@ -88,6 +89,7 @@ export const song = {
         form.remove();
         length.remove();
         bar.classList.add("open");
+        bar.style.setProperty("--open", 1);
         log.before(h("div.credit", h("img", { src: p.art, alt: "", width: 64, height: 64 }), h("p", h("strong", p.a), h("a", { href: p.link, target: "_blank", rel: "noopener" }, "Listen on Apple Music"))));
         return ctx.finish(won ? tryScore(now, STAGES.length) : 0);
       }

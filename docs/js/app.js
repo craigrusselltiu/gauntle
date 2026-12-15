@@ -35,6 +35,9 @@ function pickDay() {
 }
 let day = pickDay(), record = load(`day:${day}`, { rounds: [] });
 const keep = () => save(`day:${day}`, record);
+// Another tab may have played on. The saved card is the truth.
+const sync = () => { const d = load(`day:${day}`, { rounds: [] }); if (puzzles && JSON.stringify(d) !== JSON.stringify(record)) { record = d; home(); } };
+addEventListener("storage", sync);
 const finished = () => record.rounds.filter((r) => r.score != null);
 const results = (d) => d.rounds.filter((r) => r.score != null).map((r) => [r.score, r.ms]);
 
@@ -50,10 +53,19 @@ function series(r) {
   const out = { won: 0, lost: 0, drawn: 0 };
   for (const [n, d] of Object.entries(r.days)) {
     const mine = load(`day:${n}`);
-    if (!mine || !done(mine) || d.rounds.length < 5) continue;
+    // A card finished before the duel began does not count.
+    if (!mine || !done(mine) || d.rounds.length < 5 || EPOCH + n * DAY < Math.max(r.joined, r.rival.joined)) continue;
     out[["lost", "drawn", "won"][judge(results(mine), d.rounds).winner + 1]]++;
   }
   return out;
+}
+
+// How yesterday ended, for whoever finished first and left.
+function yesterday(r) {
+  const mine = load(`day:${day - 1}`), them = r.days[day - 1]?.rounds;
+  if (!mine || !done(mine) || them?.length !== 5) return "";
+  const j = judge(results(mine), them);
+  return ` Yesterday: ${j.winner > 0 ? "you won" : j.winner < 0 ? `${r.rival.name} won` : "drawn"}, ${Math.max(j.mine, j.theirs)}\u2013${Math.min(j.mine, j.theirs)} on rounds.`;
 }
 
 /* ---------- shared pieces ---------- */
@@ -110,7 +122,7 @@ function verdict() {
 
 function home(message) {
   const red = h("input.name", { type: "text", maxlength: "16", placeholder: "Your name", "aria-label": "Your name", autocomplete: "nickname", spellcheck: "false", oninput: () => { name = red.value.trim(); save("name", name); fit(); }, onchange: () => duel.publish() });
-  const fit = () => red.style.setProperty("--len", fitted(red.value));
+  const fit = () => red.style.setProperty("--len", fitted(red.value || red.placeholder));
   red.value = name;
   fit();
   const blue = h("div"), tapeBox = h("div"), top = h("div"), action = h("div.action"), reset = h("b"), talk = h("p.talk", { role: "status" }, message);
@@ -122,7 +134,7 @@ function home(message) {
     codeBox.value = "";
     enter(code);
   } }, codeBox, h("button.plain", { type: "submit" }, "Join"));
-  const many = h("div.rivals"), duelNote = h("p");
+  const many = h("div.rivals"), duelNote = h("p"), copies = {};
 
   app.replaceChildren(
     h("header.top", h("h1", "Gauntle"), h("p", h("b", `Day ${day}`), new Date(EPOCH + (day - 1) * DAY).toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })), h("p.reset", "Next card in ", reset)),
@@ -137,22 +149,24 @@ function home(message) {
     top.replaceChildren(verdict());
     tapeBox.replaceChildren(tape());
     blue.replaceChildren(corner("blue", !r ? [h("label", h("span", "Blue corner"), h("strong.name", "Open")), h("button.light", { type: "button", onclick: () => { choose(duel.create().code); paint(); } }, "Challenge a rival")]
-      : r.full ? [h("label", h("span", "Blue corner"), h("strong.name", "Taken")), h("p", "Two players already hold this duel."), h("button.light", { type: "button", onclick: () => { duel.leave(r.code); choose(duel.create().code); paint(); } }, "Start your own")]
+      : r.full ? [h("label", h("span", "Blue corner"), h("strong.name", "Taken")), h("p", "Two players already hold this duel. If you opened this link before in another app or browser, carry on there."), h("button.light", { type: "button", onclick: () => { duel.leave(r.code); choose(duel.create().code); paint(); } }, "Start your own")]
       : r.rival ? [h("label", h("span", "Blue corner"), h("strong.name", { style: `--len:${fitted(rivalName())}` }, rivalName())), h("p", !on ? "Not here yet today." : on.rounds.length === 5 ? "Finished today's card." : on.on ? `On round ${on.on}.` : on.rounds.length ? `${on.rounds.length} of 5 rounds done.` : "Here, not started yet.")]
-      : [h("label", h("span", "Blue corner"), h("strong.name", "Waiting")), h("p", "Send this link to one person. They join when they open it."), copyButton("Copy duel link", () => link(r), "light")]));
-    action.replaceChildren(n === 5 ? "" : h("button.solid.big", { type: "button", onclick: () => play(n) }, record.rounds[n] ? `Resume round ${n + 1}` : `Start round ${n + 1}`));
+      : [h("label", h("span", "Blue corner"), h("strong.name", "Waiting")), h("p", "Send this link to one person. They join when they open it."), copies[r.code] ||= copyButton("Copy duel link", () => link(r), "light")]));
+    const had = action.contains(document.activeElement);
+    action.replaceChildren(n === 5 ? pickDay() === day ? "" : h("button.solid.big", { type: "button", onclick: () => location.reload() }, `Play day ${pickDay()}`) : h("button.solid.big", { type: "button", onclick: () => play(n) }, record.rounds[n] ? `Resume round ${n + 1}` : `Start round ${n + 1}`));
+    if (had) action.querySelector("button")?.focus({ preventScroll: true });
     const s = r?.rival && series(r);
     if (r?.full) talk.textContent = "";
     duelNote.textContent = !r ? "A duel link pairs you with one person. It keeps working every day, and it keeps the running score."
       : r.full ? "That duel already has two players. Start your own, or ask for a new link."
       : !duel.online() ? "Connecting to your duel. Scores sync when the connection is back."
-      : s ? `Series against ${rivalName()}: ${s.won} won, ${s.lost} lost${s.drawn ? `, ${s.drawn} drawn` : ""}.` : "Your duel link is ready. It works every day, so you only send it once.";
+      : s ? `Series against ${rivalName()}: ${s.won} won, ${s.lost} lost${s.drawn ? `, ${s.drawn} drawn` : ""}.${yesterday(r)}` : "Your duel link is ready. It works every day, so you only send it once.";
     many.replaceChildren(...duel.list().map((x) => h("span", h("button.plain", { type: "button", "aria-pressed": String(x === r), onclick: () => { choose(x.code); paint(); } }, x.rival?.name || (x.full ? "Full duel" : "Waiting")),
       x === r && copyButton("Copy link", () => link(x), "plain"), x === r && h("button.plain", { type: "button", onclick: () => { duel.leave(x.code); paint(); } }, "Leave"))),
       r ? h("button.plain", { type: "button", onclick: () => { choose(duel.create().code); paint(); } }, "New duel") : "");
   };
   paint();
-  const tick = () => { if (!reset.isConnected) return clearInterval(timer); const s = Math.max(0, nextReset() - Date.now()); reset.textContent = `${Math.floor(s / 36e5)}:${clock(s % 36e5).padStart(5, "0")}`; };
+  const tick = () => { if (!reset.isConnected) return clearInterval(timer); if (pickDay() !== day) { if (!record.rounds.length) return location.reload(); if (done(record) && !action.querySelector("button")) paint(); } const s = Math.max(0, nextReset() - Date.now()); reset.textContent = `${Math.floor(s / 36e5)}:${clock(s % 36e5).padStart(5, "0")}`; };
   const timer = setInterval(tick, 1000);
   tick();
   scrollTo(0, 0);
@@ -176,13 +190,15 @@ function play(i) {
 
   const outcome = () => {
     const r = record.rounds[i], them = theirs()?.rounds[i], n = finished().length, lead = them && Math.sign(r.score - them[0]);
-    const isDuel = room()?.rival;
+    const isDuel = room()?.rival, had = out.contains(document.activeElement);
     out.replaceChildren(h(`section.outcome${lead > 0 ? ".red" : lead < 0 ? ".blue" : ""}`,
       h("strong", String(r.score)), h("div", h("p", r.score === 100 ? "Perfect round." : r.score ? "points out of 100" : `No points.${round.reveal(p) ? ` It was ${round.reveal(p)}.` : ""}`),
         isDuel && h("p", them ? `${rivalName()} scored ${them[0]}. ${lead > 0 ? "Round to you." : lead < 0 ? `Round to ${rivalName()}.` : "Round drawn."}` : `${rivalName()} has not finished this round yet.`)),
       h("button.solid", { type: "button", onclick: () => n === 5 || i + 1 !== n ? home() : play(n) }, n === 5 ? "See the result" : i + 1 === n ? `Round ${n + 1}` : "Back to the card")));
+    if (had) out.querySelector("button").focus({ preventScroll: true });
   };
-  const begin = async () => {
+  const begin = () => {
+    if (!record.rounds.length && pickDay() !== day) return location.reload();
     const r = record.rounds[i] ||= { t0: Date.now(), moves: [] };
     keep();
     if (r.score == null) duel.publish();
@@ -204,6 +220,7 @@ function play(i) {
           keep();
           duel.publish();
         }
+        if (!arena.isConnected) return;
         tick();
         paint = outcome;
         outcome();
@@ -224,8 +241,18 @@ function play(i) {
   if (mine) return begin();
   // Pictures and sound load before the clock starts, so a slow connection costs nobody time.
   const go = h("button.solid.big", { type: "button", disabled: true, onclick: () => { round.start?.(); go.remove(); begin(); } }, "Loading");
-  arena.append(go);
-  Promise.race([Promise.allSettled([round.warm?.(p)].flat()), new Promise((ok) => setTimeout(ok, 10000))]).then(() => { go.disabled = false; go.textContent = "Start the clock"; go.focus({ preventScroll: true }); });
+  const note = h("p.note", { role: "status" });
+  const ready = (label) => { go.disabled = false; go.textContent = label; };
+  const warm = () => {
+    note.textContent = "";
+    const slow = setTimeout(ready, 10000, "Start anyway");
+    Promise.all([round.warm?.(p)].flat())
+      .then(() => { ready("Start the clock"); go.focus({ preventScroll: true }); },
+        () => { ready("Start anyway"); note.replaceChildren("Part of this round did not load. ", h("button.plain", { type: "button", onclick: warm }, "Retry")); })
+      .finally(() => clearTimeout(slow));
+  };
+  arena.append(go, note);
+  warm();
 }
 
 /* ---------- start ---------- */
@@ -239,9 +266,11 @@ async function boot() {
     console.error(e);
     return app.replaceChildren(h("main.play", h("h2", "Today's card did not load"), h("p", "Check your connection, then try again."), h("button.solid", { type: "button", onclick: boot }, "Retry")));
   }
-  duel.begin(() => {
-    const n = finished().length;
-    return { name: name || "Player", day, rounds: results(record), on: record.rounds[n] ? n + 1 : 0 };
+  const note = (n, d) => { const rounds = results(d); return { name: name || "Player", day: n, rounds, on: d.rounds[rounds.length] ? rounds.length + 1 : 0 }; };
+  // A new connection also gets yesterday's finished card, in case its last round never went out.
+  duel.begin((opening) => {
+    const last = opening && load(`day:${day - 1}`);
+    return [...(last && done(last) ? [note(day - 1, last)] : []), note(day, load(`day:${day}`, record))];
   }, () => paint());
   invited() || home();
 }
@@ -254,5 +283,9 @@ function invited() {
 }
 addEventListener("hashchange", () => puzzles && invited());
 // A page left open overnight moves on to the new day, unless a gauntlet is half played.
-document.addEventListener("visibilitychange", () => { if (!document.hidden && puzzles && pickDay() !== day && !(record.rounds.length && !done(record))) location.reload(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || !puzzles) return;
+  sync();
+  if (pickDay() !== day && !(record.rounds.length && !done(record))) location.reload();
+});
 boot();
