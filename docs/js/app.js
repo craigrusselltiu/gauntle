@@ -1,20 +1,20 @@
 import { clock, copyButton, h } from "./ui.js";
 import { load, save } from "./store.js";
 import { unpack } from "./pack.js";
-import { DAY, EPOCH, dayFile, dayNumber, nextReset } from "./schedule.js";
+import { dateOf, dayFile, dayNumber, overEverywhere, startOf } from "./schedule.js";
 import { score as judge } from "./score.js";
 import * as duel from "./duel.js";
-import { sum, word } from "./rounds/tiles.js";
-import { common, rare } from "./rounds/crowd.js";
+import { krillion, noillirk, wordle } from "./rounds/official.js";
+import { sum } from "./rounds/tiles.js";
 import { cast, champ, game, poke, shape, show } from "./rounds/guess.js";
 import { craft } from "./rounds/craft.js";
 import { song } from "./rounds/song.js";
 import { pin } from "./rounds/pin.js";
 import { grid, order } from "./rounds/sort.js";
 
-const ROUNDS = { word, rare, common, champ, poke, craft, game, song, show, cast, pin, shape, grid, sum, order };
+const ROUNDS = { wordle, krillion, noillirk, champ, poke, craft, game, song, show, cast, pin, shape, grid, sum, order };
 const CARD = [
-  ["Five Letters", "Always first"], ["Rare or common", "One of two, on a coin toss"], ["Video games", "One of four"],
+  ["Wordle", "Always first"], ["Krillion or Noillirk", "One of two, on a coin toss"], ["Video games", "One of four"],
   ["Split Second", "Name the song"], ["Tiebreaker", "One of seven"],
 ];
 const HOME = "https://craigrusselltiu.github.io/gauntle/";
@@ -24,22 +24,30 @@ const base = local || location.hostname.endsWith(".github.io") ? location.origin
 const app = document.getElementById("app");
 let name = load("name", ""), active = load("active"), puzzles, paint = () => {};
 
+const over = (r) => r?.score != null;
 // Someone caught mid-gauntlet by the reset has two hours to finish the old day.
-const started = (n) => { const d = load(`day:${n}`); return d?.rounds.length && !done(d); };
-const done = (d) => d.rounds.filter((r) => r.score != null).length === 5;
+const started = (n) => { const d = load(`day:${n}`); return d?.rounds.some(over) && !done(d); };
+const done = (d) => d.rounds.filter(over).length === 5;
 function pickDay() {
   const asked = local && +new URLSearchParams(location.search).get("day");
   if (asked) return asked;
   const n = dayNumber();
-  return Date.now() - (nextReset() - DAY) < 72e5 && started(n - 1) ? n - 1 : n;
+  return Date.now() - startOf(n) < 72e5 && started(n - 1) ? n - 1 : n;
 }
 let day = pickDay(), record = load(`day:${day}`, { rounds: [] });
 const keep = () => save(`day:${day}`, record);
 // Another tab may have played on. The saved card is the truth.
 const sync = () => { const d = load(`day:${day}`, { rounds: [] }); if (puzzles && JSON.stringify(d) !== JSON.stringify(record)) { record = d; home(); } };
 addEventListener("storage", sync);
-const finished = () => record.rounds.filter((r) => r.score != null);
-const results = (d) => d.rounds.filter((r) => r.score != null).map((r) => [r.score, r.ms]);
+const finished = () => record.rounds.filter(over);
+// A card is five [score, ms] results, with null for a round still to come.
+const results = (d) => CARD.map((_, i) => over(d.rounds[i]) ? [d.rounds[i].score, d.rounds[i].ms] : null);
+const count = (card) => card.filter(Boolean).length;
+// Krillion may not have opened yet. The rounds after it can go first.
+const opens = (i) => over(record.rounds[i]) ? 0 : ROUNDS[puzzles[i].m].opens?.(day) || 0;
+const waiting = (i) => opens(i) > Date.now();
+const hour = (t) => new Date(t).toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" });
+const next = () => { const left = CARD.map((_, i) => i).filter((i) => !over(record.rounds[i])); return left.find((i) => !waiting(i)) ?? left[0]; };
 
 /* ---------- duel ---------- */
 
@@ -48,13 +56,14 @@ const choose = (code) => { active = code; save("active", code); };
 const link = (r) => `${base}#vs=${r.code}`;
 const rivalName = () => room()?.rival?.name || "Rival";
 const theirs = () => room()?.days[day];
+const theirCard = () => theirs()?.rounds || [];
 
 function series(r) {
   const out = { won: 0, lost: 0, drawn: 0 };
   for (const [n, d] of Object.entries(r.days)) {
     const mine = load(`day:${n}`);
     // A card finished before the duel began does not count.
-    if (!mine || !done(mine) || d.rounds.length < 5 || EPOCH + n * DAY < Math.max(r.joined, r.rival.joined)) continue;
+    if (!mine || !done(mine) || count(d.rounds) < 5 || overEverywhere(+n) < Math.max(r.joined, r.rival.joined)) continue;
     out[["lost", "drawn", "won"][judge(results(mine), d.rounds).winner + 1]]++;
   }
   return out;
@@ -62,8 +71,8 @@ function series(r) {
 
 // How yesterday ended, for whoever finished first and left.
 function yesterday(r) {
-  const mine = load(`day:${day - 1}`), them = r.days[day - 1]?.rounds;
-  if (!mine || !done(mine) || them?.length !== 5) return "";
+  const mine = load(`day:${day - 1}`), them = r.days[day - 1]?.rounds || [];
+  if (!mine || !done(mine) || count(them) < 5) return "";
   const j = judge(results(mine), them);
   return ` Yesterday: ${j.winner > 0 ? "you won" : j.winner < 0 ? `${r.rival.name} won` : "drawn"}, ${Math.max(j.mine, j.theirs)}\u2013${Math.min(j.mine, j.theirs)} on rounds.`;
 }
@@ -76,26 +85,26 @@ const corner = (who, ...kids) => h(`section.corner.${who}`, kids);
 
 // The tape: you on the left, the rival on the right, a row per round.
 function tape() {
-  const mine = record.rounds, them = theirs()?.rounds || [], isDuel = !!room() && !room().full;
+  const mine = record.rounds, them = theirCard(), isDuel = !!room() && !room().full;
   const rows = CARD.map(([label, note], i) => {
-    const me = mine[i], over = me?.score != null, you = over ? me.score : null, rival = over ? them[i]?.[0] : null;
+    const me = mine[i], mineIn = over(me), you = mineIn ? me.score : null, rival = mineIn ? them[i]?.[0] : null;
     const round = ROUNDS[puzzles[i].m], lead = rival == null ? 0 : Math.sign(you - rival);
-    const side = (who, value, ms, win) => h(`span.side.${who}${win ? ".win" : ""}`, value, ms != null && h("small", clock(ms)));
-    const middle = over || i === 0 || me ? [h("strong", round.name), h("span", over ? round.reveal(puzzles[i]) : note)] : [h("strong", label), h("span", note)];
-    return h("li", side("red", over ? String(you) : "–", over ? me.ms : null, lead > 0),
-      over ? h("button.what", { type: "button", title: "Look back at this round", onclick: () => play(i) }, middle) : h("div.what", middle),
+    const side = (who, value, ms, win) => h(`span.side.${who}${win ? ".win" : ""}`, value, ms > 0 && h("small", clock(ms)));
+    const middle = mineIn || round.official || me ? [h("strong", round.name), h("span", mineIn ? round.reveal(puzzles[i]) : waiting(i) ? `Opens at ${hour(opens(i))} your time` : note)] : [h("strong", label), h("span", note)];
+    return h("li", side("red", mineIn ? String(you) : "–", mineIn ? me.ms : null, lead > 0),
+      mineIn ? h("button.what", { type: "button", title: "Look back at this round", onclick: () => play(i) }, middle) : h("div.what", middle),
       isDuel && side("blue", rival != null ? String(rival) : them[i] ? "In" : "–", rival != null ? them[i][1] : null, lead < 0));
   });
   const sum = (list) => list.reduce((s, r) => s + r, 0), n = finished().length;
   const total = n > 0 && h("li.total", h("span.side.red", String(sum(finished().map((r) => r.score)))), h("div.what", h("strong", n === 5 ? "Total" : "So far")),
-    isDuel && h("span.side.blue", them.length >= n ? String(sum(them.slice(0, n).map((r) => r[0]))) : "–"));
+    isDuel && h("span.side.blue", mine.every((r, i) => !over(r) || them[i]) ? String(sum(them.filter((_, i) => over(mine[i])).map((r) => r[0]))) : "–"));
   return h(`ol.tape${isDuel ? "" : ".solo"}`, rows, total);
 }
 
 function resultText() {
-  const mine = results(record), them = theirs()?.rounds || [], r = room(), total = (l) => l.reduce((s, x) => s + x[0], 0);
+  const mine = results(record), them = theirCard(), r = room(), total = (l) => l.reduce((s, x) => s + x[0], 0);
   const lines = [`Gauntle, day ${day}`];
-  if (them.length === 5) {
+  if (count(them) === 5) {
     const j = judge(mine, them);
     lines.push(`${name || "Me"} ${j.mine}, ${rivalName()} ${j.theirs}`, ...mine.map((m, i) => `${i + 1}. ${m[0]} v ${them[i][0]}`), `Total ${total(mine)} v ${total(them)}`, base);
   } else {
@@ -106,11 +115,11 @@ function resultText() {
 
 function verdict() {
   if (!done(record)) return "";
-  const mine = results(record), total = mine.reduce((s, x) => s + x[0], 0), them = theirs()?.rounds || [];
+  const mine = results(record), total = mine.reduce((s, x) => s + x[0], 0), them = theirCard();
   const share = copyButton("Copy result", resultText);
-  if (them.length < 5) {
+  if (count(them) < 5) {
     const r = room();
-    return h("section.verdict", h("h2", `${total} of 500`), h("p", r?.rival ? `${rivalName()} ${them.length ? `has finished ${them.length} of 5 rounds` : "has not started yet"}. The result appears here.` : "All five rounds done. Send a duel link and see if anyone can beat it today."), h("div.row", share));
+    return h("section.verdict", h("h2", `${total} of 500`), h("p", r?.rival ? `${rivalName()} ${count(them) ? `has finished ${count(them)} of 5 rounds` : "has not started yet"}. The result appears here.` : "All five rounds done. Send a duel link and see if anyone can beat it today."), h("div.row", share));
   }
   const j = judge(mine, them), score = `${Math.max(j.mine, j.theirs)}–${Math.min(j.mine, j.theirs)}`;
   const why = { rounds: j.drawn ? `${j.drawn} ${j.drawn === 1 ? "round" : "rounds"} drawn.` : "Decided on rounds won.", points: "Level on rounds, so total points decide it.", time: "Level on rounds and points, so the faster time wins.", level: "Level on rounds, points and time." }[j.by];
@@ -137,23 +146,23 @@ function home(message) {
   const many = h("div.rivals"), duelNote = h("p"), copies = {};
 
   app.replaceChildren(
-    h("header.top", h("h1", "Gauntle"), h("p", h("b", `Day ${day}`), new Date(EPOCH + (day - 1) * DAY).toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })), h("p.reset", "Next card in ", reset)),
+    h("header.top", h("h1", "Gauntle"), h("p", h("b", `Day ${day}`), new Date(dateOf(day)).toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })), h("p.reset", "Next card in ", reset)),
     h("div.bout", corner("red", h("label", h("span", "Red corner"), red), h("p", "Five rounds. One attempt. Everyone gets the same card.")), h("div.vs", { "aria-hidden": "true" }, "v"), blue),
     talk, top, tapeBox, action,
     h("section.about",
-      h("div", h("h2", "How it is settled"), h("p", "Each round scores 0 to 100. The higher score takes the round, and the most rounds takes the day. If that is level, total points decide it, then total time."), h("p", "Your clock starts when you press start, and refreshing does not stop it. Your rival's score for a round stays hidden until you have finished that round.")),
+      h("div", h("h2", "How it is settled"), h("p", "Each round scores 0 to 100. The higher score takes the round, and the most rounds takes the day. If that is level, total points decide it, then total time."), h("p", "The first two rounds are the real Wordle and the real Krillion or Noillirk. Play them on their own sites and paste your result. They are not timed."), h("p", "In the other rounds your clock starts when you press start, and refreshing does not stop it. Your rival's score for a round stays hidden until you have finished that round.")),
       h("div", h("h2", "Duels"), duelNote, many, codeForm)));
 
   paint = () => {
-    const r = room(), on = theirs(), n = finished().length;
+    const r = room(), on = theirs(), got = count(theirCard()), n = next();
     top.replaceChildren(verdict());
     tapeBox.replaceChildren(tape());
     blue.replaceChildren(corner("blue", !r ? [h("label", h("span", "Blue corner"), h("strong.name", "Open")), h("button.light", { type: "button", onclick: () => { choose(duel.create().code); paint(); } }, "Challenge a rival")]
       : r.full ? [h("label", h("span", "Blue corner"), h("strong.name", "Taken")), h("p", "Two players already hold this duel. If you opened this link before in another app or browser, carry on there."), h("button.light", { type: "button", onclick: () => { duel.leave(r.code); choose(duel.create().code); paint(); } }, "Start your own")]
-      : r.rival ? [h("label", h("span", "Blue corner"), h("strong.name", { style: `--len:${fitted(rivalName())}` }, rivalName())), h("p", !on ? "Not here yet today." : on.rounds.length === 5 ? "Finished today's card." : on.on ? `On round ${on.on}.` : on.rounds.length ? `${on.rounds.length} of 5 rounds done.` : "Here, not started yet.")]
+      : r.rival ? [h("label", h("span", "Blue corner"), h("strong.name", { style: `--len:${fitted(rivalName())}` }, rivalName())), h("p", !on ? "Not here yet today." : got === 5 ? "Finished today's card." : on.on ? `On round ${on.on}.` : got ? `${got} of 5 rounds done.` : "Here, not started yet.")]
       : [h("label", h("span", "Blue corner"), h("strong.name", "Waiting")), h("p", "Send this link to one person. They join when they open it."), copies[r.code] ||= copyButton("Copy duel link", () => link(r), "light")]));
     const had = action.contains(document.activeElement);
-    action.replaceChildren(n === 5 ? pickDay() === day ? "" : h("button.solid.big", { type: "button", onclick: () => location.reload() }, `Play day ${pickDay()}`) : h("button.solid.big", { type: "button", onclick: () => play(n) }, record.rounds[n] ? `Resume round ${n + 1}` : `Start round ${n + 1}`));
+    action.replaceChildren(n == null ? pickDay() === day ? "" : h("button.solid.big", { type: "button", onclick: () => location.reload() }, `Play day ${pickDay()}`) : waiting(n) ? h("p", `${ROUNDS[puzzles[n].m].name} opens at ${hour(opens(n))} your time. Come back then to finish your card.`) : h("button.solid.big", { type: "button", onclick: () => play(n) }, record.rounds[n] ? `Resume round ${n + 1}` : `Start round ${n + 1}`));
     if (had) action.querySelector("button")?.focus({ preventScroll: true });
     const s = r?.rival && series(r);
     if (r?.full) talk.textContent = "";
@@ -166,7 +175,8 @@ function home(message) {
       r ? h("button.plain", { type: "button", onclick: () => { choose(duel.create().code); paint(); } }, "New duel") : "");
   };
   paint();
-  const tick = () => { if (!reset.isConnected) return clearInterval(timer); if (pickDay() !== day) { if (!record.rounds.length) return location.reload(); if (done(record) && !action.querySelector("button")) paint(); } const s = Math.max(0, nextReset() - Date.now()); reset.textContent = `${Math.floor(s / 36e5)}:${clock(s % 36e5).padStart(5, "0")}`; };
+  let held = CARD.findIndex((_, i) => waiting(i));
+  const tick = () => { if (!reset.isConnected) return clearInterval(timer); if (pickDay() !== day) { if (!finished().length) return location.reload(); if (done(record) && !action.querySelector("button")) paint(); } if (held > 0 && !waiting(held)) { held = 0; paint(); } const s = Math.max(0, startOf(dayNumber() + 1) - Date.now()); reset.textContent = `${Math.floor(s / 36e5)}:${clock(s % 36e5).padStart(5, "0")}`; };
   const timer = setInterval(tick, 1000);
   tick();
   scrollTo(0, 0);
@@ -184,25 +194,25 @@ function play(i) {
   const time = h("b.time", { role: "timer" }), arena = h(`div.arena.${p.m}`), out = h("div.out"), rule = h("p.rule", round.rule);
   app.replaceChildren(
     h("header.strip-top", h("button.mark", { type: "button", onclick: () => home() }, "Gauntle"),
-      h("ol.pips", CARD.map((_, k) => h(`li${k === i ? ".now" : record.rounds[k]?.score != null ? ".done" : ""}`, String(k + 1)))), time),
+      h("ol.pips", CARD.map((_, k) => h(`li${k === i ? ".now" : over(record.rounds[k]) ? ".done" : ""}`, String(k + 1)))), time),
     h("main.play", h("p.count", `Round ${i + 1} of 5`), h("h2", round.name), rule, out, arena));
   scrollTo(0, 0);
 
   const outcome = () => {
-    const r = record.rounds[i], them = theirs()?.rounds[i], n = finished().length, lead = them && Math.sign(r.score - them[0]);
-    const isDuel = room()?.rival, had = out.contains(document.activeElement);
+    const r = record.rounds[i], them = theirCard()[i], n = next(), lead = them && Math.sign(r.score - them[0]);
+    const isDuel = room()?.rival, had = out.contains(document.activeElement), onward = n > i && !waiting(n) && CARD.every((_, k) => k <= i || k >= n || waiting(k));
     out.replaceChildren(h(`section.outcome${lead > 0 ? ".red" : lead < 0 ? ".blue" : ""}`,
-      h("strong", String(r.score)), h("div", h("p", r.score === 100 ? "Perfect round." : r.score ? "points out of 100" : `No points.${round.reveal(p) ? ` It was ${round.reveal(p)}.` : ""}`),
+      h("strong", String(r.score)), h("div", h("p", r.score === 100 ? "Perfect round." : r.score ? "points out of 100" : `No points.${!round.official && round.reveal(p) ? ` It was ${round.reveal(p)}.` : ""}`),
         isDuel && h("p", them ? `${rivalName()} scored ${them[0]}. ${lead > 0 ? "Round to you." : lead < 0 ? `Round to ${rivalName()}.` : "Round drawn."}` : `${rivalName()} has not finished this round yet.`)),
-      h("button.solid", { type: "button", onclick: () => n === 5 || i + 1 !== n ? home() : play(n) }, n === 5 ? "See the result" : i + 1 === n ? `Round ${n + 1}` : "Back to the card")));
+      h("button.solid", { type: "button", onclick: () => onward ? play(n) : home() }, n == null ? "See the result" : onward ? `Round ${n + 1}` : "Back to the card")));
     if (had) out.querySelector("button").focus({ preventScroll: true });
   };
   const begin = () => {
-    if (!record.rounds.length && pickDay() !== day) return location.reload();
+    if (!finished().length && pickDay() !== day) return location.reload();
     const r = record.rounds[i] ||= { t0: Date.now(), moves: [] };
     keep();
     if (r.score == null) duel.publish();
-    rule.classList.add("brief");
+    if (!round.official) rule.classList.add("brief");
     const tick = () => {
       if (!time.isConnected) return clearInterval(timer);
       time.textContent = round.ownClock ? "" : clock(r.ms ?? Date.now() - r.t0);
@@ -238,7 +248,7 @@ function play(i) {
   };
 
   paint = () => {};
-  if (mine) return begin();
+  if (mine || round.official) return begin();
   // Pictures and sound load before the clock starts, so a slow connection costs nobody time.
   const go = h("button.solid.big", { type: "button", disabled: true, onclick: () => { round.start?.(); go.remove(); begin(); } }, "Loading");
   const note = h("p.note", { role: "status" });
@@ -261,12 +271,12 @@ async function boot() {
   try {
     const r = await fetch(dayFile(day));
     if (!r.ok) throw new Error(`day file: ${r.status}`);
-    puzzles = unpack(await r.text());
+    puzzles = unpack(await r.text()).map((p) => ({ ...p, day }));
   } catch (e) {
     console.error(e);
     return app.replaceChildren(h("main.play", h("h2", "Today's card did not load"), h("p", "Check your connection, then try again."), h("button.solid", { type: "button", onclick: boot }, "Retry")));
   }
-  const note = (n, d) => { const rounds = results(d); return { name: name || "Player", day: n, rounds, on: d.rounds[rounds.length] ? rounds.length + 1 : 0 }; };
+  const note = (n, d) => { return { name: name || "Player", day: n, rounds: results(d), on: d.rounds.findIndex((r) => r && !over(r)) + 1 }; };
   // A new connection also gets yesterday's finished card, in case its last round never went out.
   duel.begin((opening) => {
     const last = opening && load(`day:${day - 1}`);
@@ -286,6 +296,6 @@ addEventListener("hashchange", () => puzzles && invited());
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || !puzzles) return;
   sync();
-  if (pickDay() !== day && !(record.rounds.length && !done(record))) location.reload();
+  if (pickDay() !== day && !(finished().length && !done(record))) location.reload();
 });
 boot();

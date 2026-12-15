@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { norm } from "../docs/js/text.js";
 import { pack } from "../docs/js/pack.js";
-import { BAKED, dayNumber } from "../docs/js/schedule.js";
+import { BAKED, dateOf } from "../docs/js/schedule.js";
 
 const text = (f) => readFileSync(f, "utf8");
 const lines = (f) => text(`tools/src/${f}.txt`).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -33,9 +33,6 @@ function dealer(list, seed) {
 }
 
 /* ---------- pools ---------- */
-
-const words = lines("words").join(" ").split(/\s+/);
-const allowed = [...new Set([...text("tools/cache/enable.txt").split(/\s+/).filter((w) => w.length === 5), ...words])].sort();
 
 // Countries: Natural Earth gives shape and label point; countries.txt ranks them by how readily people name them.
 const fame = lines("countries").join(";").split(";");
@@ -71,46 +68,6 @@ const countries = JSON.parse(text("tools/cache/ne50.geojson")).features
   })).sort((a, b) => fame.indexOf(a.name) - fame.indexOf(b.name));
 for (const c of countries) if (!fame.includes(c.name)) throw new Error(`countries.txt has no ${c.name}`);
 const shaped = countries.filter((c) => c.pop > 1.2e6 || ["Iceland", "Cyprus", "Fiji", "Luxembourg", "Montenegro", "Malta", "Bhutan", "Guyana", "Suriname"].includes(c.name));
-
-// Prompts for the rare/common rounds: [question, base list, answers ordered from obvious to obscure].
-const NO_LETTERS = new Set(["a us president", "a word that rhymes with day", "a way to say hello or goodbye in any language", "a tom cruise film", "a film with a one-word title", "something people are afraid of"]);
-const PROPER = [["us president", "US president"], ["us state", "US state"], ["harry potter", "Harry Potter"], ["star wars", "Star Wars"], ["simpsons", "Simpsons"], ["disney", "Disney"], ["pixar", "Pixar"], ["marvel", "Marvel"], ["netflix", "Netflix"], ["tom cruise", "Tom Cruise"], ["greek", "Greek"], ["shakespeare", "Shakespeare"]];
-const proper = (s) => PROPER.reduce((t, [a, b]) => t.replace(a, b), s);
-const bases = ["lists1", "lists2", "lists3"].flatMap(lines).map((l) => {
-  const [what, list] = l.split(" | ");
-  return { what, answers: list.split(";").map((a) => a.split("=").map((x) => x.trim())) };
-});
-// A wide prompt also takes what the narrow ones take, at its obscure end.
-const answersTo = (what) => bases.find((b) => b.what === what).answers;
-answersTo("an animal").push(...["a bird", "a sea creature", "an insect or creepy-crawly"].flatMap(answersTo));
-answersTo("a film with a one-word title").push(...["a horror film", "a romantic comedy", "a tom cruise film", "a marvel film", "a disney animated film (not pixar)"].flatMap(answersTo).filter((a) => !a[0].includes(" ")));
-for (const b of bases) {
-  const seen = new Set();
-  b.answers = b.answers.filter((a) => { const fresh = !seen.has(norm(a[0])); for (const x of a) seen.add(norm(x)); return fresh; });
-}
-const named = (c) => [c.name, ...c.alias];
-bases.push({ what: "a country", answers: countries.map(named) });
-for (const [where, label] of [["Africa", "in Africa"], ["Europe", "in Europe"], ["Asia", "in Asia"], ["North America", "in North or Central America or the Caribbean"]]) {
-  bases.push({ what: `a country ${label}`, answers: countries.filter((c) => c.continent === where).map(named), plainOnly: true });
-}
-const plain = [], lettered = [];
-for (const b of bases) {
-  plain.push({ q: `Name ${proper(b.what)}`, base: b.what, a: b.answers });
-  if (b.plainOnly || NO_LETTERS.has(b.what)) continue;
-  // An answer belongs to every letter one of its names starts with, under those names only. A letter
-  // that only fits another name ranks lower: few people reach for "Clark Kent" before "Captain America".
-  const groups = {};
-  b.answers.forEach((a, i) => {
-    const under = {};
-    for (const name of a) (under[norm(name).replace(/^(the|a|an) /, "")[0].toUpperCase()] ||= []).push(name);
-    for (const [letter, names] of Object.entries(under)) (groups[letter] ||= []).push({ names, at: i + (names[0] === a[0] ? 0 : b.answers.length * 0.3) });
-  });
-  for (const [letter, a] of Object.entries(groups)) if (a.length >= 7 && /[A-Z]/.test(letter)) lettered.push({ q: `Name ${proper(b.what)} starting with ${letter}`, base: b.what, a: a.sort((x, y) => x.at - y.at).map((x) => x.names) });
-}
-for (const ch of "ZXWVFKJY") {
-  const a = countries.filter((c) => c.name.toUpperCase().includes(ch)).map((c) => named(c).filter((x) => x.toUpperCase().includes(ch)));
-  if (a.length >= 5) lettered.push({ q: `Name a country with ${"XF".includes(ch) ? "an" : "a"} ${ch} in its name`, base: "a country", a });
-}
 
 // Champions.
 const species = {};
@@ -201,7 +158,6 @@ const sums = (() => {
 /* ---------- calendar ---------- */
 
 const deal = {
-  word: dealer(words, "word"), plain: dealer(plain, "plain"), lettered: dealer(lettered, "lettered"),
   champ: dealer(champs, "champ"), poke: dealer(cache("pokemon").filter((p) => p.gen <= 4 || (p.gen <= 6 && p.legend)), "poke"),
   craft: dealer(craftable, "craft"), game: dealer(games, "game"), song: dealer(songs, "song"),
   show: dealer(shows, "show"), cast: dealer(films, "film"), pin: dealer(places, "place"), shape: dealer(shaped, "shape"),
@@ -226,28 +182,25 @@ const make = {
 };
 
 let lastThird, lastFifth, lastArtist;
-const lastAsked = {};
 const days = [];
 for (let n = 1; n <= BAKED; n++) {
-  const common = coin() < 0.5, used = new Set();
-  const prompt = (from) => { const p = from((x) => !used.has(x.base) && !(n - lastAsked[x.q] < 14)); used.add(p.base); lastAsked[p.q] = n; return { q: p.q, a: p.a }; };
-  const open = common ? 3 : 2;
-  const prompts = shuffle([...Array(7)].map((_, i) => prompt(i < open ? deal.plain : deal.lettered)), mixer);
+  const second = coin() < 0.5 ? "noillirk" : "krillion";
   lastThird = deal.third((m) => m !== lastThird);
   lastFifth = deal.fifth((m) => m !== lastFifth);
   const song = deal.song((s) => s.key !== lastArtist);
   lastArtist = song.key;
   const { key, ...track } = song;
-  days.push([{ m: "word", a: deal.word() }, { m: common ? "common" : "rare", p: prompts }, { m: lastThird, ...make[lastThird]() }, { m: "song", ...track }, { m: lastFifth, ...make[lastFifth]() }]);
+  days.push([{ m: "wordle" }, { m: second }, { m: lastThird, ...make[lastThird]() }, { m: "song", ...track }, { m: lastFifth, ...make[lastFifth]() }]);
 }
 
 mkdirSync("docs/days", { recursive: true });
-const from = process.argv.includes("--all") ? 1 : dayNumber() + 1;
+// The first places on Earth to start a day are 14 hours ahead of UTC.
+const started = (n) => dateOf(n) - 14 * 36e5 <= Date.now();
+const all = process.argv.includes("--all");
 let wrote = 0;
-days.forEach((d, i) => { const f = `docs/days/${i + 1}.txt`; if (i + 1 >= from || !existsSync(f)) { writeFileSync(f, pack(d)); wrote++; } });
+days.forEach((d, i) => { const f = `docs/days/${i + 1}.txt`; if (all || !started(i + 1) || !existsSync(f)) { writeFileSync(f, pack(d)); wrote++; } });
 
 const save = (name, v) => writeFileSync(`docs/lists/${name}.json`, JSON.stringify(v));
-save("words", allowed.join(""));
 save("champs", champs);
 save("pokemon", cache("pokemon").map((p) => [p.name, p.gen, p.types.join("/")]));
 save("recipes", { palette: PALETTE.map(nice), recipes: recipes.map((r) => [r.name, r.grid]) });
@@ -255,6 +208,6 @@ save("games", allGames); save("shows", allShows); save("films", allFilms); save(
 save("countries", countries.map((c) => [c.name, c.lat, c.lng, c.alias]).sort((a, b) => a[0] < b[0] ? -1 : 1));
 
 const count = (i) => days.reduce((o, d) => (o[d[i].m] = (o[d[i].m] || 0) + 1, o), {});
-console.log({ words: words.length, plain: plain.length, lettered: lettered.length, champs: champs.length, craftable: craftable.length, recipes: recipes.length, games: games.length, shows: shows.length, films: films.length, songs: songs.length, places: places.length, shaped: shaped.length, grids: grids.length, events: events.length, countries: countries.length });
+console.log({ champs: champs.length, craftable: craftable.length, recipes: recipes.length, games: games.length, shows: shows.length, films: films.length, songs: songs.length, places: places.length, shaped: shaped.length, grids: grids.length, events: events.length, countries: countries.length });
 console.log(count(1), count(2), count(4), `wrote ${wrote} days`);
-if (process.argv.includes("--peek")) for (const d of days.slice(0, 12)) console.log(d.map((r) => `${r.m}:${r.a || r.name || r.p?.map((p) => `${p.q}(${p.a.length})`).join("; ") || JSON.stringify(r.e || r.g.map((g) => g.t))}`).join(" | "));
+if (process.argv.includes("--peek")) for (const d of days.slice(0, 12)) console.log(d.map((r) => `${r.m}:${r.a || r.name || JSON.stringify(r.e || r.g?.map((g) => g.t) || "")}`).join(" | "));

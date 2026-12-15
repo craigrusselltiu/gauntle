@@ -1,5 +1,5 @@
-// Letter-tile rounds: Five Letters and Equation share one board, keyboard and colouring.
-import { h, list, shake, tryScore } from "../ui.js";
+// The Equation round: a tile board, its keyboard and its colouring.
+import { h, shake, tryScore } from "../ui.js";
 
 const WORDS = { good: "correct", near: "wrong place", miss: "not in it" };
 
@@ -69,17 +69,6 @@ function board({ root, answer, keys, valid, invalid, short, ctx, show = (c) => c
   ctx.moves.forEach(paint);
   check();
 }
-
-export const word = {
-  name: "Five Letters",
-  rule: "Find the five-letter word in six tries. Green is the right letter in the right place. Amber is in the word but elsewhere.",
-  reveal: (p) => p.a.toUpperCase(),
-  warm: () => list("words"),
-  async play(root, p, ctx) {
-    const known = new Set((await list("words")).match(/.{5}/g));
-    board({ root, ctx, answer: p.a, keys: ["qwertyuiop", "asdfghjkl", "zxcvbnm"], valid: (w) => known.has(w), invalid: "Not in the word list", short: "Five letters needed", show: (c) => c.toUpperCase() });
-  },
-};
 
 // Works out "12+3*4" without eval. Returns NaN for anything malformed.
 export function value(s) {

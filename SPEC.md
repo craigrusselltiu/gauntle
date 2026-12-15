@@ -1,23 +1,34 @@
 # Gauntle
 
-A daily one-on-one gauntlet of five short puzzles. Static site, no server of its own.
+A daily one-on-one gauntlet of five short puzzles, starting with the real Wordle and the real Krillion or Noillirk. Static site, no server of its own.
 
 ## The day
 
-- A new card starts at 00:00 UTC. Day 1 is 15 December 2026.
+- A new card starts at midnight where the player is, as Wordle and Noillirk do. Day 1 is 15 December 2026. Two players on the same date have the same card.
 - All puzzles are baked ahead into `docs/days/N.txt`, so every player gets the same five. 365 days are baked, then they repeat.
 - One attempt per day per browser. Progress, guesses and clocks are saved after every move, so a refresh cannot undo a guess or stop a clock.
 - A player who is part way through at the reset can still reload and finish the old card for two hours.
 
 ## Rounds
 
-1. **Five Letters**, always first.
-2. **Rare Catch** or **Crowd Pleaser**, 50/50 per day.
+1. **Wordle**, always first.
+2. **Krillion** or **Noillirk**, 50/50 per day.
 3. One of **Champion**, **Silhouette**, **Crafting Grid**, **Screenshot**.
 4. **Split Second**, a song clip.
 5. Tiebreaker, one of **Episode Still**, **Cast List**, **Pin Drop**, **Borders**, **Four by Four**, **Equation**, **In Order**.
 
-Rounds 3 and 5 never repeat the previous day's type. A round's name stays hidden until you reach it. Media loads before the clock starts.
+Rounds 3 and 5 never repeat the previous day's type. The names of rounds 3 to 5 stay hidden until you reach them. Media loads before the clock starts.
+
+### Official rounds
+
+Wordle, Krillion and Noillirk do not allow other sites to show or score their puzzles, so rounds 1 and 2 are played on their own sites.
+
+- A button opens the official puzzle in a new tab. The player pastes the result they copied there, or types its first line.
+- The puzzle number in the result must be the card's: on day N, Wordle 2004 + N, Krillion 152 + N, Noillirk 61 + N. Unlimited, themed and other modes are refused.
+- These rounds have no clock and count as zero time.
+- Krillion changes at midnight in New York. Until that day's puzzle opens, round 2 shows its opening time and rounds 3 to 5 can be played first. After it closes, the button opens Krillion's archive.
+- Noillirk is noillirk.com (becoming Crowdict), in Crowd mode on the Tabletop stage, whose result has a score out of 100.
+- "Skip this round", pressed twice, scores 0.
 
 ## Scoring
 
@@ -26,14 +37,12 @@ Each round is worth 0 to 100.
 | Round | Score |
 | --- | --- |
 | Guessing rounds | First try 100, last try 30, even steps between, 0 if missed |
-| Tries | Five Letters 6, Champion 8, Silhouette 6, Crafting Grid 8, Screenshot 6, Split Second 7, Episode Still 6, Cast List one per name plus one, Borders 6, Equation 6 |
-| Rare Catch | Average of 7 prompts. By rank from obvious to obscure: top 15% 10, to 40% 30, to 65% 60, to 88% 85, rest 100 |
-| Crowd Pleaser | Average of 7 prompts. By rank: 100, 85, 70, 55, 45, 6th to 8th 30, 9th to 12th 20, others 10 |
+| Tries | Wordle 6, Champion 8, Silhouette 6, Crafting Grid 8, Screenshot 6, Split Second 7, Episode Still 6, Cast List one per name plus one, Borders 6, Equation 6 |
+| Krillion | Its score out of 700, divided by 7 |
+| Noillirk | Its score out of 100 |
 | Pin Drop | `100 * exp(-km / 2000)` |
 | Four by Four | 100 minus 10 per mistake. Out after 4 mistakes, then 15 per group found |
 | In Order | Share of the 21 pairs in the right order, scaled so a coin toss is 0 |
-
-Prompts in round 2 last 25 seconds. A wrong answer can be retried; one accepted answer ends the prompt. Plurals and small typos are accepted.
 
 Split Second plays 0.1, 0.5, 1, 2, 4, 8, then 15 seconds.
 
@@ -50,7 +59,7 @@ Split Second plays 0.1, 0.5, 1, 2, 4, 8, then 15 seconds.
 
 | Key | Action |
 | --- | --- |
-| Letters, digits, `+ - * / =` | Type in Five Letters and Equation |
+| Letters, digits, `+ - * / =` | Type in Equation |
 | Enter | Submit, choose the highlighted name, or press the next button |
 | Backspace | Delete |
 | Up, Down | Move through suggestions |
@@ -63,4 +72,4 @@ Split Second plays 0.1, 0.5, 1, 2, 4, 8, then 15 seconds.
 
 ## Not protected
 
-Everything is in the browser, so a determined player can read answers from the files or clear storage to play again. Day files are scrambled only so answers are not visible at a glance.
+Everything is in the browser, so a determined player can read answers from the files or clear storage to play again. A pasted result can be edited by hand. Day files are scrambled only so answers are not visible at a glance.

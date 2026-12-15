@@ -1,18 +1,20 @@
 # Gauntle
 
-Five daily puzzles, one attempt, the same card for everyone. Send a link and settle it one on one.
+The real daily Wordle, the real Krillion or Noillirk, and three more puzzles. One attempt, the same card for everyone. Send a link and settle it one on one.
 
 **Play:** https://craigrusselltiu.github.io/gauntle/
 
 ## How it works
 
-1. A five-letter word.
-2. Name things: the rarest answer wins on some days, the most obvious on others.
+1. The day's [Wordle](https://www.nytimes.com/games/wordle/index.html).
+2. The day's [Krillion](https://krillion.io) or [Noillirk](https://noillirk.com), on a coin toss.
 3. A video game round: a League of Legends champion, a Pokemon silhouette, a Minecraft recipe or a screenshot.
 4. A song, starting from a tenth of a second.
 5. A tiebreaker: a TV still, a film's cast, a street view, a country outline, word groups, an equation or a timeline.
 
-Each round scores 0 to 100. The higher score takes the round, and most rounds takes the day. A new card starts at 00:00 UTC.
+Each round scores 0 to 100. The higher score takes the round, and most rounds takes the day. A new card starts at midnight where you are.
+
+The first two are played on their own sites: press the button, play, then paste the result you copied. Gauntle checks that the puzzle number is today's. If you have already played, paste that result. Krillion changes at midnight in New York, so on its days round 2 may open later than the rest of the card; the other rounds can be played first.
 
 To duel, press **Challenge a rival** and send the link. It works every day from then on and keeps the series score. Each player should stick to one browser, because that is where the seat in the duel is kept.
 
@@ -50,7 +52,7 @@ The `tools/fetch-*.mjs` scripts refresh the data in `tools/cache`.
 
 ## Credits
 
-Gauntle is a fan-made tribute to Wordle, Krillion, Noillirk, Loldle, Pokedle, Minecraftle, Framed, Heardle, GeoGuessr, Worldle, Connections, Nerdle and Chronophoto-style timelines. It is not affiliated with any of them.
+Wordle belongs to The New York Times, and Krillion and Noillirk to their makers. Gauntle links to them and holds none of their puzzles. The other rounds are a fan-made tribute to Loldle, Pokedle, Minecraftle, Framed, Heardle, GeoGuessr, Worldle, Connections, Nerdle and Chronophoto-style timelines. Gauntle is not affiliated with any of these games.
 
 - Song previews: Apple iTunes Search API. Songs belong to their artists and labels.
 - TV stills: [TVmaze](https://www.tvmaze.com), CC BY-SA 4.0. Game screenshots: Steam store pages. Both belong to their owners.
@@ -59,5 +61,4 @@ Gauntle is a fan-made tribute to Wordle, Krillion, Noillirk, Loldle, Pokedle, Mi
 - Minecraft textures and recipes: Mojang, through PrismarineJS minecraft-data. Not an official Minecraft product.
 - Street views: Wikimedia Commons, credited to each photographer after the round.
 - Map and outlines: [Natural Earth](https://www.naturalearthdata.com), public domain.
-- Word list: ENABLE, public domain.
 - [Leaflet](https://leafletjs.com) (BSD 2-Clause), [noble-secp256k1](https://github.com/paulmillr/noble-secp256k1) (MIT), [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) (OFL).

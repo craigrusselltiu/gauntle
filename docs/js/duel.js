@@ -53,7 +53,7 @@ export function leave(code) {
   subscribe();
 }
 
-// `state` lists what to tell the rival, one { name, day, rounds: [[score, ms]], on } per day. It is passed
+// `state` lists what to tell the rival, one { name, day, rounds: [[score, ms] or null], on } per day. It is passed
 // true when a connection has just opened.
 export function begin(state, onchange) {
   current = state; changed = onchange;
@@ -127,7 +127,7 @@ async function receive(event) {
   if (event.created_at >= who.at) { who.at = event.created_at; who.name = String(note.n).slice(0, 16); }
   const day = whole(note.d, 1e6), old = who.days[day];
   if (!old || event.created_at >= old.at) {
-    who.days[day] = { at: event.created_at, on: whole(note.on, 5), rounds: (Array.isArray(note.r) ? note.r : []).slice(0, 5).map((r) => [whole(r[0], 100), whole(r[1], 864e5)]) };
+    who.days[day] = { at: event.created_at, on: whole(note.on, 5), rounds: (Array.isArray(note.r) ? note.r : []).slice(0, 5).map((r) => r && [whole(r[0], 100), whole(r[1], 864e5)]) };
   }
   // The first two to arrive hold the seats. Notes come in any order, so this is worked out afresh.
   const others = Object.entries(people).sort((a, b) => a[1].joined - b[1].joined), [pk, first] = others[0];
