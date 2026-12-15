@@ -1,0 +1,8 @@
+node_modules/
+*.zip
+# Large downloads only the fetch scripts read. What the day builder reads is kept.
+tools/cache/meraki.json
+tools/cache/dd.json
+tools/cache/freq.txt
+tools/cache/mc/
+tools/cache/*.log

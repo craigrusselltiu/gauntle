@@ -1,0 +1,68 @@
+The Dark Knight | 2008 | Christopher Nolan | Chin Han;Eric Roberts;Aaron Eckhart;Maggie Gyllenhaal;Gary Oldman;Heath Ledger
+Inception | 2010 | Christopher Nolan | Dileep Rao;Tom Berenger;Ken Watanabe;Elliot Page;Joseph Gordon-Levitt;Leonardo DiCaprio
+Pulp Fiction | 1994 | Quentin Tarantino | Phil LaMarr;Maria de Medeiros;Ving Rhames;Harvey Keitel;Uma Thurman;Samuel L. Jackson
+The Matrix | 1999 | The Wachowskis | Marcus Chong;Joe Pantoliano;Hugo Weaving;Carrie-Anne Moss;Laurence Fishburne;Keanu Reeves
+Jurassic Park | 1993 | Steven Spielberg | Martin Ferrero;Wayne Knight;Richard Attenborough;Laura Dern;Sam Neill;Jeff Goldblum
+Titanic | 1997 | James Cameron | Jonathan Hyde;Frances Fisher;Bill Paxton;Billy Zane;Kate Winslet;Leonardo DiCaprio
+Forrest Gump | 1994 | Robert Zemeckis | Michael Conner Humphreys;Mykelti Williamson;Gary Sinise;Sally Field;Robin Wright;Tom Hanks
+Back to the Future | 1985 | Robert Zemeckis | Claudia Wells;Thomas F. Wilson;Crispin Glover;Lea Thompson;Christopher Lloyd;Michael J. Fox
+Fight Club | 1999 | David Fincher | Zach Grenier;Meat Loaf;Jared Leto;Helena Bonham Carter;Edward Norton;Brad Pitt
+Gladiator | 2000 | Ridley Scott | Ralf Moeller;Djimon Hounsou;Oliver Reed;Connie Nielsen;Joaquin Phoenix;Russell Crowe
+The Shawshank Redemption | 1994 | Frank Darabont | Gil Bellows;James Whitmore;Clancy Brown;Bob Gunton;Tim Robbins;Morgan Freeman
+The Lion King | 1994 | Roger Allers, Rob Minkoff | Ernie Sabella;Nathan Lane;Rowan Atkinson;Jeremy Irons;James Earl Jones;Matthew Broderick
+Shrek | 2001 | Andrew Adamson, Vicky Jenson | Conrad Vernon;Vincent Cassel;John Lithgow;Cameron Diaz;Eddie Murphy;Mike Myers
+Toy Story | 1995 | John Lasseter | John Ratzenberger;Annie Potts;Wallace Shawn;Don Rickles;Tim Allen;Tom Hanks
+Finding Nemo | 2003 | Andrew Stanton | Elizabeth Perkins;Barry Humphries;Geoffrey Rush;Willem Dafoe;Albert Brooks;Ellen DeGeneres
+The Avengers | 2012 | Joss Whedon | Clark Gregg;Cobie Smulders;Jeremy Renner;Tom Hiddleston;Mark Ruffalo;Robert Downey Jr.
+Black Panther | 2018 | Ryan Coogler | Winston Duke;Letitia Wright;Daniel Kaluuya;Lupita Nyong'o;Michael B. Jordan;Chadwick Boseman
+Guardians of the Galaxy | 2014 | James Gunn | Lee Pace;Karen Gillan;Dave Bautista;Zoe Saldana;Bradley Cooper;Chris Pratt
+Avatar | 2009 | James Cameron | CCH Pounder;Joel David Moore;Stephen Lang;Sigourney Weaver;Zoe Saldana;Sam Worthington
+Star Wars: A New Hope | 1977 | George Lucas | Peter Cushing;Peter Mayhew;Alec Guinness;Carrie Fisher;Mark Hamill;Harrison Ford
+Raiders of the Lost Ark | 1981 | Steven Spielberg | Ronald Lacey;Alfred Molina;Denholm Elliott;John Rhys-Davies;Karen Allen;Harrison Ford
+The Lord of the Rings: The Fellowship of the Ring | 2001 | Peter Jackson | David Weatherley;Sean Bean;Orlando Bloom;Viggo Mortensen;Ian McKellen;Elijah Wood
+Pirates of the Caribbean: The Curse of the Black Pearl | 2003 | Gore Verbinski | Kevin McNally;Jonathan Pryce;Geoffrey Rush;Keira Knightley;Orlando Bloom;Johnny Depp
+Mean Girls | 2004 | Mark Waters | Jonathan Bennett;Lacey Chabert;Amanda Seyfried;Tina Fey;Rachel McAdams;Lindsay Lohan
+La La Land | 2016 | Damien Chazelle | Callie Hernandez;Rosemarie DeWitt;J.K. Simmons;John Legend;Ryan Gosling;Emma Stone
+Whiplash | 2014 | Damien Chazelle | Austin Stowell;Melissa Benoist;Paul Reiser;J.K. Simmons;Miles Teller
+The Social Network | 2010 | David Fincher | Max Minghella;Rooney Mara;Armie Hammer;Justin Timberlake;Andrew Garfield;Jesse Eisenberg
+The Wolf of Wall Street | 2013 | Martin Scorsese | Jon Bernthal;Rob Reiner;Kyle Chandler;Jonah Hill;Margot Robbie;Leonardo DiCaprio
+Django Unchained | 2012 | Quentin Tarantino | Walton Goggins;Kerry Washington;Samuel L. Jackson;Christoph Waltz;Leonardo DiCaprio;Jamie Foxx
+Mad Max: Fury Road | 2015 | George Miller | Nathan Jones;Hugh Keays-Byrne;Zoe Kravitz;Nicholas Hoult;Charlize Theron;Tom Hardy
+Get Out | 2017 | Jordan Peele | Lil Rel Howery;Caleb Landry Jones;Catherine Keener;Bradley Whitford;Allison Williams;Daniel Kaluuya
+Parasite | 2019 | Bong Joon-ho | Lee Jung-eun;Jang Hye-jin;Cho Yeo-jeong;Park So-dam;Choi Woo-shik;Song Kang-ho
+The Grand Budapest Hotel | 2014 | Wes Anderson | Tony Revolori;Saoirse Ronan;Adrien Brody;Willem Dafoe;F. Murray Abraham;Ralph Fiennes
+Alien | 1979 | Ridley Scott | Yaphet Kotto;Veronica Cartwright;Harry Dean Stanton;Tom Skerritt;John Hurt;Sigourney Weaver
+Blade Runner | 1982 | Ridley Scott | M. Emmet Walsh;Edward James Olmos;Daryl Hannah;Sean Young;Rutger Hauer;Harrison Ford
+The Terminator | 1984 | James Cameron | Earl Boen;Lance Henriksen;Paul Winfield;Michael Biehn;Linda Hamilton;Arnold Schwarzenegger
+Die Hard | 1988 | John McTiernan | Paul Gleason;Alexander Godunov;Reginald VelJohnson;Bonnie Bedelia;Alan Rickman;Bruce Willis
+Jaws | 1975 | Steven Spielberg | Murray Hamilton;Lorraine Gary;Robert Shaw;Richard Dreyfuss;Roy Scheider
+E.T. the Extra-Terrestrial | 1982 | Steven Spielberg | C. Thomas Howell;Robert MacNaughton;Peter Coyote;Dee Wallace;Henry Thomas;Drew Barrymore
+The Silence of the Lambs | 1991 | Jonathan Demme | Anthony Heald;Brooke Smith;Ted Levine;Scott Glenn;Anthony Hopkins;Jodie Foster
+Seven (Se7en) | 1995 | David Fincher | John C. McGinley;R. Lee Ermey;Kevin Spacey;Gwyneth Paltrow;Morgan Freeman;Brad Pitt
+Goodfellas | 1990 | Martin Scorsese | Frank Vincent;Paul Sorvino;Lorraine Bracco;Ray Liotta;Joe Pesci;Robert De Niro
+The Godfather | 1972 | Francis Ford Coppola | Sterling Hayden;Talia Shire;Diane Keaton;James Caan;Al Pacino;Marlon Brando
+Scarface | 1983 | Brian De Palma | F. Murray Abraham;Robert Loggia;Mary Elizabeth Mastrantonio;Steven Bauer;Michelle Pfeiffer;Al Pacino
+Home Alone | 1990 | Chris Columbus | Roberts Blossom;John Candy;John Heard;Catherine O'Hara;Daniel Stern;Macaulay Culkin
+Ghostbusters | 1984 | Ivan Reitman | William Atherton;Annie Potts;Rick Moranis;Harold Ramis;Dan Aykroyd;Bill Murray
+Interstellar | 2014 | Christopher Nolan | Wes Bentley;Mackenzie Foy;Michael Caine;Jessica Chastain;Anne Hathaway;Matthew McConaughey
+Oppenheimer | 2023 | Christopher Nolan | Benny Safdie;Josh Hartnett;Florence Pugh;Emily Blunt;Robert Downey Jr.;Cillian Murphy
+Barbie | 2023 | Greta Gerwig | Issa Rae;Michael Cera;America Ferrera;Will Ferrell;Ryan Gosling;Margot Robbie
+Dune | 2021 | Denis Villeneuve | Sharon Duncan-Brewster;Stellan Skarsgard;Rebecca Ferguson;Oscar Isaac;Zendaya;Timothee Chalamet
+Everything Everywhere All at Once | 2022 | Daniel Kwan, Daniel Scheinert | Jenny Slate;James Hong;Stephanie Hsu;Jamie Lee Curtis;Ke Huy Quan;Michelle Yeoh
+Knives Out | 2019 | Rian Johnson | Jaeden Martell;LaKeith Stanfield;Toni Collette;Ana de Armas;Chris Evans;Daniel Craig
+Superbad | 2007 | Greg Mottola | Martha MacIsaac;Bill Hader;Christopher Mintz-Plasse;Emma Stone;Michael Cera;Jonah Hill
+The Hangover | 2009 | Todd Phillips | Justin Bartha;Heather Graham;Ken Jeong;Ed Helms;Zach Galifianakis;Bradley Cooper
+Step Brothers | 2008 | Adam McKay | Kathryn Hahn;Richard Jenkins;Mary Steenburgen;Adam Scott;John C. Reilly;Will Ferrell
+Anchorman | 2004 | Adam McKay | Fred Willard;David Koechner;Christina Applegate;Paul Rudd;Steve Carell;Will Ferrell
+The Devil Wears Prada | 2006 | David Frankel | Adrian Grenier;Simon Baker;Stanley Tucci;Emily Blunt;Anne Hathaway;Meryl Streep
+Love Actually | 2003 | Richard Curtis | Martine McCutcheon;Andrew Lincoln;Bill Nighy;Emma Thompson;Keira Knightley;Hugh Grant
+Grease | 1978 | Randal Kleiser | Dinah Manoff;Didi Conn;Jeff Conaway;Stockard Channing;Olivia Newton-John;John Travolta
+Dirty Dancing | 1987 | Emile Ardolino | Jack Weston;Cynthia Rhodes;Jerry Orbach;Jennifer Grey;Patrick Swayze
+Casino Royale | 2006 | Martin Campbell | Giancarlo Giannini;Jeffrey Wright;Mads Mikkelsen;Judi Dench;Eva Green;Daniel Craig
+Top Gun | 1986 | Tony Scott | Michael Ironside;Tom Skerritt;Anthony Edwards;Val Kilmer;Kelly McGillis;Tom Cruise
+Saving Private Ryan | 1998 | Steven Spielberg | Jeremy Davies;Barry Pepper;Giovanni Ribisi;Vin Diesel;Matt Damon;Tom Hanks
+Spider-Man | 2002 | Sam Raimi | J.K. Simmons;Rosemary Harris;James Franco;Willem Dafoe;Kirsten Dunst;Tobey Maguire
+Edward Scissorhands | 1990 | Tim Burton | Alan Arkin;Vincent Price;Anthony Michael Hall;Dianne Wiest;Winona Ryder;Johnny Depp
+Men in Black | 1997 | Barry Sonnenfeld | Tony Shalhoub;Linda Fiorentino;Rip Torn;Vincent D'Onofrio;Tommy Lee Jones;Will Smith
+Groundhog Day | 1993 | Harold Ramis | Brian Doyle-Murray;Stephen Tobolowsky;Chris Elliott;Andie MacDowell;Bill Murray
+The Big Lebowski | 1998 | Joel and Ethan Coen | Peter Stormare;David Huddleston;Steve Buscemi;Julianne Moore;John Goodman;Jeff Bridges

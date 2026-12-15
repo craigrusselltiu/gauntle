@@ -1,0 +1,3164 @@
+{
+ "Aatrox": {
+  "id": "Aatrox",
+  "he": 44,
+  "she": 0,
+  "they": 13,
+  "races": [
+   "Darkin"
+  ],
+  "region": "unaffiliated",
+  "year": 2013,
+  "res": "Blood Well",
+  "range": 175,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter"
+  ]
+ },
+ "Ahri": {
+  "id": "Ahri",
+  "he": 13,
+  "she": 77,
+  "they": 24,
+  "races": [
+   "Vastaya"
+  ],
+  "region": "ionia",
+  "year": 2011,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage",
+   "Assassin"
+  ]
+ },
+ "Akali": {
+  "id": "Akali",
+  "he": 2,
+  "she": 40,
+  "they": 16,
+  "races": [],
+  "region": "ionia",
+  "year": 2010,
+  "res": "Energy",
+  "range": 125,
+  "pos": [
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Assassin"
+  ]
+ },
+ "Akshan": {
+  "id": "Akshan",
+  "he": 43,
+  "she": 15,
+  "they": 22,
+  "races": [],
+  "region": "shurima",
+  "year": 2021,
+  "res": "Mana",
+  "range": 500,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ]
+ },
+ "Alistar": {
+  "id": "Alistar",
+  "he": 51,
+  "she": 10,
+  "they": 19,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Tank",
+   "Support"
+  ]
+ },
+ "Ambessa": {
+  "id": "Ambessa",
+  "he": 4,
+  "she": 48,
+  "they": 13,
+  "races": [],
+  "region": "noxus",
+  "year": 2024,
+  "res": "Energy",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Amumu": {
+  "id": "Amumu",
+  "he": 49,
+  "she": 8,
+  "they": 9,
+  "races": [],
+  "region": "shurima",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Tank",
+   "Support"
+  ]
+ },
+ "Anivia": {
+  "id": "Anivia",
+  "he": 1,
+  "she": 39,
+  "they": 18,
+  "races": [],
+  "region": "freljord",
+  "year": 2009,
+  "res": "Mana",
+  "range": 600,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Annie": {
+  "id": "Annie",
+  "he": 5,
+  "she": 33,
+  "they": 6,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2009,
+  "res": "Mana",
+  "range": 625,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Aphelios": {
+  "id": "Aphelios",
+  "he": 25,
+  "she": 16,
+  "they": 25,
+  "races": [],
+  "region": "mount-targon",
+  "year": 2019,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Ashe": {
+  "id": "Ashe",
+  "he": 9,
+  "she": 34,
+  "they": 11,
+  "races": [],
+  "region": "freljord",
+  "year": 2009,
+  "res": "Mana",
+  "range": 600,
+  "pos": [
+   "BOTTOM",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Marksman",
+   "Support"
+  ]
+ },
+ "Aurelion Sol": {
+  "id": "AurelionSol",
+  "he": 39,
+  "she": 0,
+  "they": 18,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2016,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Aurora": {
+  "id": "Aurora",
+  "he": 20,
+  "she": 54,
+  "they": 14,
+  "races": [
+   "Vastaya"
+  ],
+  "region": "freljord",
+  "year": 2024,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Mage",
+   "Assassin"
+  ]
+ },
+ "Azir": {
+  "id": "Azir",
+  "he": 118,
+  "she": 6,
+  "they": 32,
+  "races": [],
+  "region": "shurima",
+  "year": 2014,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage",
+   "Marksman"
+  ]
+ },
+ "Bard": {
+  "id": "Bard",
+  "he": 23,
+  "she": 0,
+  "they": 20,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2015,
+  "res": "Mana",
+  "range": 500,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Bel'Veth": {
+  "id": "Belveth",
+  "he": 0,
+  "she": 24,
+  "they": 18,
+  "races": [],
+  "region": "void",
+  "year": 2022,
+  "res": "",
+  "range": 150,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter"
+  ]
+ },
+ "Blitzcrank": {
+  "id": "Blitzcrank",
+  "he": 15,
+  "she": 0,
+  "they": 32,
+  "races": [],
+  "region": "zaun",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Tank",
+   "Support"
+  ]
+ },
+ "Brand": {
+  "id": "Brand",
+  "he": 42,
+  "she": 3,
+  "they": 7,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2011,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "JUNGLE",
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Braum": {
+  "id": "Braum",
+  "he": 56,
+  "she": 6,
+  "they": 16,
+  "races": [],
+  "region": "freljord",
+  "year": 2014,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Tank",
+   "Support"
+  ]
+ },
+ "Briar": {
+  "id": "Briar",
+  "he": 3,
+  "she": 55,
+  "they": 19,
+  "races": [],
+  "region": "noxus",
+  "year": 2023,
+  "res": "Fury",
+  "range": 125,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Caitlyn": {
+  "id": "Caitlyn",
+  "he": 1,
+  "she": 39,
+  "they": 13,
+  "races": [],
+  "region": "piltover",
+  "year": 2011,
+  "res": "Mana",
+  "range": 650,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Camille": {
+  "id": "Camille",
+  "he": 14,
+  "she": 41,
+  "they": 15,
+  "races": [],
+  "region": "piltover",
+  "year": 2016,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "SUPPORT",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Cassiopeia": {
+  "id": "Cassiopeia",
+  "he": 5,
+  "she": 53,
+  "they": 12,
+  "races": [],
+  "region": "noxus",
+  "year": 2010,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Cho'Gath": {
+  "id": "Chogath",
+  "he": 0,
+  "she": 0,
+  "they": 17,
+  "races": [],
+  "region": "void",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Tank",
+   "Mage"
+  ]
+ },
+ "Corki": {
+  "id": "Corki",
+  "he": 15,
+  "she": 0,
+  "they": 5,
+  "races": [],
+  "region": "bandle-city",
+  "year": 2009,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Marksman",
+   "Mage"
+  ]
+ },
+ "Darius": {
+  "id": "Darius",
+  "he": 28,
+  "she": 0,
+  "they": 6,
+  "races": [],
+  "region": "noxus",
+  "year": 2012,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Diana": {
+  "id": "Diana",
+  "he": 0,
+  "she": 55,
+  "they": 19,
+  "races": [],
+  "region": "mount-targon",
+  "year": 2012,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "JUNGLE",
+   "MIDDLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Draven": {
+  "id": "Draven",
+  "he": 37,
+  "she": 0,
+  "they": 12,
+  "races": [],
+  "region": "noxus",
+  "year": 2012,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Dr. Mundo": {
+  "id": "DrMundo",
+  "he": 56,
+  "she": 0,
+  "they": 10,
+  "races": [],
+  "region": "zaun",
+  "year": 2009,
+  "res": "None",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Tank",
+   "Fighter"
+  ]
+ },
+ "Ekko": {
+  "id": "Ekko",
+  "he": 51,
+  "she": 0,
+  "they": 26,
+  "races": [],
+  "region": "zaun",
+  "year": 2015,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "MIDDLE"
+  ],
+  "tags": [
+   "Assassin",
+   "Mage"
+  ]
+ },
+ "Elise": {
+  "id": "Elise",
+  "he": 10,
+  "she": 45,
+  "they": 15,
+  "races": [],
+  "region": "shadow-isles",
+  "year": 2012,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Assassin",
+   "Mage"
+  ]
+ },
+ "Evelynn": {
+  "id": "Evelynn",
+  "he": 0,
+  "she": 22,
+  "they": 40,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Assassin",
+   "Mage"
+  ]
+ },
+ "Ezreal": {
+  "id": "Ezreal",
+  "he": 59,
+  "she": 0,
+  "they": 20,
+  "races": [],
+  "region": "piltover",
+  "year": 2010,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman",
+   "Mage"
+  ]
+ },
+ "Fiddlesticks": {
+  "id": "Fiddlesticks",
+  "he": 2,
+  "she": 0,
+  "they": 10,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2009,
+  "res": "Mana",
+  "range": 480,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Fiora": {
+  "id": "Fiora",
+  "he": 21,
+  "she": 41,
+  "they": 13,
+  "races": [],
+  "region": "demacia",
+  "year": 2012,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Fizz": {
+  "id": "Fizz",
+  "he": 22,
+  "she": 2,
+  "they": 14,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2011,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Assassin",
+   "Fighter"
+  ]
+ },
+ "Galio": {
+  "id": "Galio",
+  "he": 31,
+  "she": 0,
+  "they": 39,
+  "races": [],
+  "region": "demacia",
+  "year": 2010,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Tank",
+   "Mage"
+  ]
+ },
+ "Gangplank": {
+  "id": "Gangplank",
+  "he": 27,
+  "she": 0,
+  "they": 4,
+  "races": [],
+  "region": "bilgewater",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter"
+  ]
+ },
+ "Garen": {
+  "id": "Garen",
+  "he": 48,
+  "she": 4,
+  "they": 15,
+  "races": [],
+  "region": "demacia",
+  "year": 2010,
+  "res": "None",
+  "range": 175,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Gnar": {
+  "id": "Gnar",
+  "he": 55,
+  "she": 0,
+  "they": 19,
+  "races": [],
+  "region": "freljord",
+  "year": 2014,
+  "res": "Rage",
+  "range": 175,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Gragas": {
+  "id": "Gragas",
+  "he": 28,
+  "she": 0,
+  "they": 6,
+  "races": [],
+  "region": "freljord",
+  "year": 2010,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Mage"
+  ]
+ },
+ "Graves": {
+  "id": "Graves",
+  "he": 34,
+  "she": 0,
+  "they": 34,
+  "races": [],
+  "region": "bilgewater",
+  "year": 2011,
+  "res": "Mana",
+  "range": 425,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Gwen": {
+  "id": "Gwen",
+  "he": 1,
+  "she": 53,
+  "they": 15,
+  "races": [],
+  "region": "shadow-isles",
+  "year": 2021,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "JUNGLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter"
+  ]
+ },
+ "Hecarim": {
+  "id": "Hecarim",
+  "he": 32,
+  "she": 8,
+  "they": 22,
+  "races": [],
+  "region": "shadow-isles",
+  "year": 2012,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Heimerdinger": {
+  "id": "Heimerdinger",
+  "he": 6,
+  "she": 0,
+  "they": 1,
+  "races": [],
+  "region": "piltover",
+  "year": 2009,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT",
+   "TOP"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Hwei": {
+  "id": "Hwei",
+  "he": 70,
+  "she": 0,
+  "they": 26,
+  "races": [],
+  "region": "ionia",
+  "year": 2023,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Illaoi": {
+  "id": "Illaoi",
+  "he": 1,
+  "she": 31,
+  "they": 19,
+  "races": [],
+  "region": "bilgewater",
+  "year": 2015,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Irelia": {
+  "id": "Irelia",
+  "he": 4,
+  "she": 43,
+  "they": 20,
+  "races": [],
+  "region": "ionia",
+  "year": 2010,
+  "res": "Mana",
+  "range": 200,
+  "pos": [
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Ivern": {
+  "id": "Ivern",
+  "he": 53,
+  "she": 3,
+  "they": 24,
+  "races": [],
+  "region": "ionia",
+  "year": 2016,
+  "res": "Mana",
+  "range": 475,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Janna": {
+  "id": "Janna",
+  "he": 0,
+  "she": 14,
+  "they": 23,
+  "races": [],
+  "region": "zaun",
+  "year": 2009,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Jarvan IV": {
+  "id": "JarvanIV",
+  "he": 50,
+  "she": 6,
+  "they": 16,
+  "races": [],
+  "region": "demacia",
+  "year": 2011,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Jax": {
+  "id": "Jax",
+  "he": 42,
+  "she": 0,
+  "they": 22,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter"
+  ]
+ },
+ "Jayce": {
+  "id": "Jayce",
+  "he": 112,
+  "she": 0,
+  "they": 60,
+  "races": [],
+  "region": "piltover",
+  "year": 2012,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Marksman"
+  ]
+ },
+ "Jhin": {
+  "id": "Jhin",
+  "he": 30,
+  "she": 0,
+  "they": 22,
+  "races": [],
+  "region": "ionia",
+  "year": 2016,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman",
+   "Mage"
+  ]
+ },
+ "Jinx": {
+  "id": "Jinx",
+  "he": 0,
+  "she": 33,
+  "they": 2,
+  "races": [],
+  "region": "zaun",
+  "year": 2013,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Kai'Sa": {
+  "id": "Kaisa",
+  "he": 0,
+  "she": 59,
+  "they": 18,
+  "races": [],
+  "region": "void",
+  "year": 2018,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman",
+   "Mage"
+  ]
+ },
+ "Kalista": {
+  "id": "Kalista",
+  "he": 13,
+  "she": 31,
+  "they": 17,
+  "races": [],
+  "region": "shadow-isles",
+  "year": 2014,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Karma": {
+  "id": "Karma",
+  "he": 2,
+  "she": 51,
+  "they": 26,
+  "races": [],
+  "region": "ionia",
+  "year": 2011,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT",
+   "TOP"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Karthus": {
+  "id": "Karthus",
+  "he": 56,
+  "she": 0,
+  "they": 34,
+  "races": [],
+  "region": "shadow-isles",
+  "year": 2009,
+  "res": "Mana",
+  "range": 450,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Kassadin": {
+  "id": "Kassadin",
+  "he": 56,
+  "she": 0,
+  "they": 23,
+  "races": [],
+  "region": "void",
+  "year": 2009,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Assassin",
+   "Mage"
+  ]
+ },
+ "Katarina": {
+  "id": "Katarina",
+  "he": 16,
+  "she": 64,
+  "they": 14,
+  "races": [],
+  "region": "noxus",
+  "year": 2009,
+  "res": "None",
+  "range": 125,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Assassin",
+   "Mage"
+  ]
+ },
+ "Kayle": {
+  "id": "Kayle",
+  "he": 3,
+  "she": 49,
+  "they": 14,
+  "races": [],
+  "region": "demacia",
+  "year": 2009,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Marksman",
+   "Mage"
+  ]
+ },
+ "Kayn": {
+  "id": "Kayn",
+  "he": 29,
+  "she": 0,
+  "they": 11,
+  "races": [
+   "Darkin"
+  ],
+  "region": "ionia",
+  "year": 2017,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Kennen": {
+  "id": "Kennen",
+  "he": 28,
+  "she": 2,
+  "they": 15,
+  "races": [],
+  "region": "ionia",
+  "year": 2010,
+  "res": "Energy",
+  "range": 550,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Kha'Zix": {
+  "id": "Khazix",
+  "he": 21,
+  "she": 0,
+  "they": 12,
+  "races": [],
+  "region": "void",
+  "year": 2012,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Assassin"
+  ]
+ },
+ "Kindred": {
+  "id": "Kindred",
+  "he": 4,
+  "she": 2,
+  "they": 17,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2015,
+  "res": "Mana",
+  "range": 500,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Kled": {
+  "id": "Kled",
+  "he": 34,
+  "she": 0,
+  "they": 15,
+  "races": [],
+  "region": "noxus",
+  "year": 2016,
+  "res": "Courage",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter"
+  ]
+ },
+ "Kog'Maw": {
+  "id": "KogMaw",
+  "he": 24,
+  "she": 0,
+  "they": 10,
+  "races": [],
+  "region": "void",
+  "year": 2010,
+  "res": "Mana",
+  "range": 500,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman",
+   "Mage"
+  ]
+ },
+ "K'Sante": {
+  "id": "KSante",
+  "he": 74,
+  "she": 2,
+  "they": 43,
+  "races": [],
+  "region": "shurima",
+  "year": 2022,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Tank",
+   "Fighter"
+  ]
+ },
+ "LeBlanc": {
+  "id": "Leblanc",
+  "he": 13,
+  "she": 16,
+  "they": 16,
+  "races": [],
+  "region": "noxus",
+  "year": 2010,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Assassin",
+   "Mage"
+  ]
+ },
+ "Lee Sin": {
+  "id": "LeeSin",
+  "he": 39,
+  "she": 0,
+  "they": 15,
+  "races": [],
+  "region": "ionia",
+  "year": 2011,
+  "res": "Energy",
+  "range": 125,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Leona": {
+  "id": "Leona",
+  "he": 0,
+  "she": 56,
+  "they": 22,
+  "races": [],
+  "region": "mount-targon",
+  "year": 2011,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Tank",
+   "Support"
+  ]
+ },
+ "Lillia": {
+  "id": "Lillia",
+  "he": 0,
+  "she": 26,
+  "they": 35,
+  "races": [],
+  "region": "ionia",
+  "year": 2020,
+  "res": "Mana",
+  "range": 325,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Mage"
+  ]
+ },
+ "Lissandra": {
+  "id": "Lissandra",
+  "he": 0,
+  "she": 37,
+  "they": 30,
+  "races": [],
+  "region": "freljord",
+  "year": 2013,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Locke": {
+  "id": "Locke",
+  "he": 70,
+  "she": 54,
+  "they": 28,
+  "races": [],
+  "region": "demacia",
+  "year": 2026,
+  "res": "Mana",
+  "range": 125,
+  "pos": [],
+  "tags": [
+   "Assassin",
+   "Mage"
+  ]
+ },
+ "Lucian": {
+  "id": "Lucian",
+  "he": 44,
+  "she": 20,
+  "they": 16,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2013,
+  "res": "Mana",
+  "range": 500,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ]
+ },
+ "Lulu": {
+  "id": "Lulu",
+  "he": 3,
+  "she": 56,
+  "they": 29,
+  "races": [],
+  "region": "bandle-city",
+  "year": 2012,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Lux": {
+  "id": "Lux",
+  "he": 4,
+  "she": 45,
+  "they": 18,
+  "races": [],
+  "region": "demacia",
+  "year": 2010,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Malphite": {
+  "id": "Malphite",
+  "he": 11,
+  "she": 0,
+  "they": 31,
+  "races": [],
+  "region": "ixtal",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT",
+   "TOP"
+  ],
+  "tags": [
+   "Tank",
+   "Mage"
+  ]
+ },
+ "Malzahar": {
+  "id": "Malzahar",
+  "he": 40,
+  "she": 0,
+  "they": 9,
+  "races": [],
+  "region": "void",
+  "year": 2010,
+  "res": "Mana",
+  "range": 500,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Maokai": {
+  "id": "Maokai",
+  "he": 57,
+  "she": 2,
+  "they": 18,
+  "races": [],
+  "region": "shadow-isles",
+  "year": 2011,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Tank",
+   "Support"
+  ]
+ },
+ "Master Yi": {
+  "id": "MasterYi",
+  "he": 40,
+  "she": 0,
+  "they": 13,
+  "races": [],
+  "region": "ionia",
+  "year": 2009,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Mel": {
+  "id": "Mel",
+  "he": 0,
+  "she": 8,
+  "they": 17,
+  "races": [],
+  "region": "noxus",
+  "year": 2025,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Milio": {
+  "id": "Milio",
+  "he": 64,
+  "she": 21,
+  "they": 19,
+  "races": [],
+  "region": "ixtal",
+  "year": 2023,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Miss Fortune": {
+  "id": "MissFortune",
+  "he": 26,
+  "she": 44,
+  "they": 9,
+  "races": [],
+  "region": "bilgewater",
+  "year": 2010,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman",
+   "Mage"
+  ]
+ },
+ "Wukong": {
+  "id": "MonkeyKing",
+  "he": 49,
+  "she": 0,
+  "they": 14,
+  "races": [
+   "Vastaya"
+  ],
+  "region": "ionia",
+  "year": 2011,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "JUNGLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Mordekaiser": {
+  "id": "Mordekaiser",
+  "he": 60,
+  "she": 0,
+  "they": 22,
+  "races": [],
+  "region": "noxus",
+  "year": 2010,
+  "res": "Shield",
+  "range": 175,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Mage"
+  ]
+ },
+ "Morgana": {
+  "id": "Morgana",
+  "he": 8,
+  "she": 32,
+  "they": 36,
+  "races": [],
+  "region": "demacia",
+  "year": 2009,
+  "res": "Mana",
+  "range": 450,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Naafiri": {
+  "id": "Naafiri",
+  "he": 10,
+  "she": 41,
+  "they": 33,
+  "races": [
+   "Darkin"
+  ],
+  "region": "shurima",
+  "year": 2023,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Assassin",
+   "Fighter"
+  ]
+ },
+ "Nami": {
+  "id": "Nami",
+  "he": 1,
+  "she": 22,
+  "they": 17,
+  "races": [
+   "Vastaya"
+  ],
+  "region": "unaffiliated",
+  "year": 2012,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Nasus": {
+  "id": "Nasus",
+  "he": 52,
+  "she": 0,
+  "they": 19,
+  "races": [],
+  "region": "shurima",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Nautilus": {
+  "id": "Nautilus",
+  "he": 41,
+  "she": 0,
+  "they": 16,
+  "races": [],
+  "region": "bilgewater",
+  "year": 2012,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Tank",
+   "Support"
+  ]
+ },
+ "Neeko": {
+  "id": "Neeko",
+  "he": 4,
+  "she": 47,
+  "they": 21,
+  "races": [
+   "Vastaya"
+  ],
+  "region": "ixtal",
+  "year": 2018,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Nidalee": {
+  "id": "Nidalee",
+  "he": 0,
+  "she": 54,
+  "they": 28,
+  "races": [],
+  "region": "ixtal",
+  "year": 2009,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Assassin",
+   "Mage"
+  ]
+ },
+ "Nilah": {
+  "id": "Nilah",
+  "he": 1,
+  "she": 51,
+  "they": 18,
+  "races": [],
+  "region": "bilgewater",
+  "year": 2022,
+  "res": "Mana",
+  "range": 225,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Nocturne": {
+  "id": "Nocturne",
+  "he": 0,
+  "she": 0,
+  "they": 34,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2011,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Nunu & Willump": {
+  "id": "Nunu",
+  "he": 61,
+  "she": 5,
+  "they": 26,
+  "races": [],
+  "region": "freljord",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Tank",
+   "Mage"
+  ]
+ },
+ "Olaf": {
+  "id": "Olaf",
+  "he": 33,
+  "she": 6,
+  "they": 8,
+  "races": [],
+  "region": "freljord",
+  "year": 2010,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Orianna": {
+  "id": "Orianna",
+  "he": 21,
+  "she": 55,
+  "they": 15,
+  "races": [],
+  "region": "piltover",
+  "year": 2011,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Ornn": {
+  "id": "Ornn",
+  "he": 19,
+  "she": 0,
+  "they": 20,
+  "races": [],
+  "region": "freljord",
+  "year": 2017,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Tank"
+  ]
+ },
+ "Pantheon": {
+  "id": "Pantheon",
+  "he": 38,
+  "she": 0,
+  "they": 23,
+  "races": [],
+  "region": "mount-targon",
+  "year": 2010,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "JUNGLE",
+   "MIDDLE",
+   "SUPPORT",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Poppy": {
+  "id": "Poppy",
+  "he": 30,
+  "she": 34,
+  "they": 26,
+  "races": [],
+  "region": "demacia",
+  "year": 2010,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "TOP"
+  ],
+  "tags": [
+   "Tank",
+   "Fighter"
+  ]
+ },
+ "Pyke": {
+  "id": "Pyke",
+  "he": 30,
+  "she": 0,
+  "they": 19,
+  "races": [],
+  "region": "bilgewater",
+  "year": 2018,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Assassin"
+  ]
+ },
+ "Qiyana": {
+  "id": "Qiyana",
+  "he": 3,
+  "she": 52,
+  "they": 24,
+  "races": [],
+  "region": "ixtal",
+  "year": 2019,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Assassin"
+  ]
+ },
+ "Quinn": {
+  "id": "Quinn",
+  "he": 11,
+  "she": 41,
+  "they": 32,
+  "races": [],
+  "region": "demacia",
+  "year": 2013,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ]
+ },
+ "Rakan": {
+  "id": "Rakan",
+  "he": 40,
+  "she": 14,
+  "they": 24,
+  "races": [
+   "Vastaya"
+  ],
+  "region": "ionia",
+  "year": 2017,
+  "res": "Mana",
+  "range": 300,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support"
+  ]
+ },
+ "Rammus": {
+  "id": "Rammus",
+  "he": 38,
+  "she": 0,
+  "they": 15,
+  "races": [],
+  "region": "shurima",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Tank"
+  ]
+ },
+ "Rek'Sai": {
+  "id": "RekSai",
+  "he": 0,
+  "she": 8,
+  "they": 2,
+  "races": [],
+  "region": "void",
+  "year": 2014,
+  "res": "Rage",
+  "range": 175,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Rell": {
+  "id": "Rell",
+  "he": 0,
+  "she": 47,
+  "they": 17,
+  "races": [],
+  "region": "noxus",
+  "year": 2020,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Tank",
+   "Support"
+  ]
+ },
+ "Renata Glasc": {
+  "id": "Renata",
+  "he": 0,
+  "she": 9,
+  "they": 1,
+  "races": [],
+  "region": "",
+  "year": 2022,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Renekton": {
+  "id": "Renekton",
+  "he": 62,
+  "she": 0,
+  "they": 18,
+  "races": [],
+  "region": "shurima",
+  "year": 2011,
+  "res": "Fury",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Rengar": {
+  "id": "Rengar",
+  "he": 59,
+  "she": 0,
+  "they": 4,
+  "races": [
+   "Vastaya"
+  ],
+  "region": "ixtal",
+  "year": 2012,
+  "res": "Ferocity",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "TOP"
+  ],
+  "tags": [
+   "Assassin",
+   "Fighter"
+  ]
+ },
+ "Riven": {
+  "id": "Riven",
+  "he": 1,
+  "she": 60,
+  "they": 15,
+  "races": [],
+  "region": "noxus",
+  "year": 2011,
+  "res": "None",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Rumble": {
+  "id": "Rumble",
+  "he": 24,
+  "she": 0,
+  "they": 4,
+  "races": [],
+  "region": "bandle-city",
+  "year": 2011,
+  "res": "Heat",
+  "range": 125,
+  "pos": [
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Mage"
+  ]
+ },
+ "Ryze": {
+  "id": "Ryze",
+  "he": 40,
+  "she": 0,
+  "they": 27,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2009,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Samira": {
+  "id": "Samira",
+  "he": 0,
+  "she": 55,
+  "they": 13,
+  "races": [],
+  "region": "noxus",
+  "year": 2020,
+  "res": "Mana",
+  "range": 500,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ]
+ },
+ "Sejuani": {
+  "id": "Sejuani",
+  "he": 0,
+  "she": 32,
+  "they": 15,
+  "races": [],
+  "region": "freljord",
+  "year": 2012,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Tank"
+  ]
+ },
+ "Senna": {
+  "id": "Senna",
+  "he": 13,
+  "she": 59,
+  "they": 27,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2019,
+  "res": "Mana",
+  "range": 600,
+  "pos": [
+   "BOTTOM",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Marksman"
+  ]
+ },
+ "Seraphine": {
+  "id": "Seraphine",
+  "he": 2,
+  "she": 60,
+  "they": 28,
+  "races": [],
+  "region": "piltover",
+  "year": 2020,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "BOTTOM",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Sett": {
+  "id": "Sett",
+  "he": 60,
+  "she": 2,
+  "they": 16,
+  "races": [],
+  "region": "ionia",
+  "year": 2019,
+  "res": "Grit",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Shaco": {
+  "id": "Shaco",
+  "he": 16,
+  "she": 0,
+  "they": 4,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Assassin"
+  ]
+ },
+ "Shen": {
+  "id": "Shen",
+  "he": 37,
+  "she": 5,
+  "they": 17,
+  "races": [],
+  "region": "ionia",
+  "year": 2010,
+  "res": "Energy",
+  "range": 125,
+  "pos": [
+   "SUPPORT",
+   "TOP"
+  ],
+  "tags": [
+   "Tank"
+  ]
+ },
+ "Shyvana": {
+  "id": "Shyvana",
+  "he": 15,
+  "she": 51,
+  "they": 13,
+  "races": [],
+  "region": "demacia",
+  "year": 2011,
+  "res": "Fury",
+  "range": 150,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Singed": {
+  "id": "Singed",
+  "he": 38,
+  "she": 4,
+  "they": 9,
+  "races": [],
+  "region": "zaun",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Tank",
+   "Mage"
+  ]
+ },
+ "Sion": {
+  "id": "Sion",
+  "he": 59,
+  "she": 0,
+  "they": 22,
+  "races": [],
+  "region": "noxus",
+  "year": 2009,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Tank",
+   "Fighter"
+  ]
+ },
+ "Sivir": {
+  "id": "Sivir",
+  "he": 7,
+  "she": 48,
+  "they": 16,
+  "races": [],
+  "region": "shurima",
+  "year": 2009,
+  "res": "Mana",
+  "range": 500,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Skarner": {
+  "id": "Skarner",
+  "he": 47,
+  "she": 1,
+  "they": 27,
+  "races": [],
+  "region": "ixtal",
+  "year": 2011,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "JUNGLE",
+   "TOP"
+  ],
+  "tags": [
+   "Tank",
+   "Fighter"
+  ]
+ },
+ "Smolder": {
+  "id": "Smolder",
+  "he": 23,
+  "she": 7,
+  "they": 16,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2024,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM",
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Marksman",
+   "Mage"
+  ]
+ },
+ "Sona": {
+  "id": "Sona",
+  "he": 1,
+  "she": 35,
+  "they": 24,
+  "races": [],
+  "region": "demacia",
+  "year": 2010,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Soraka": {
+  "id": "Soraka",
+  "he": 0,
+  "she": 31,
+  "they": 18,
+  "races": [],
+  "region": "mount-targon",
+  "year": 2009,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Swain": {
+  "id": "Swain",
+  "he": 36,
+  "she": 1,
+  "they": 17,
+  "races": [],
+  "region": "noxus",
+  "year": 2010,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "BOTTOM",
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Sylas": {
+  "id": "Sylas",
+  "he": 57,
+  "she": 9,
+  "they": 20,
+  "races": [],
+  "region": "demacia",
+  "year": 2018,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Mage",
+   "Assassin"
+  ]
+ },
+ "Syndra": {
+  "id": "Syndra",
+  "he": 14,
+  "she": 63,
+  "they": 15,
+  "races": [],
+  "region": "ionia",
+  "year": 2012,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Tahm Kench": {
+  "id": "TahmKench",
+  "he": 31,
+  "she": 11,
+  "they": 11,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2015,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "SUPPORT",
+   "TOP"
+  ],
+  "tags": [
+   "Tank",
+   "Support"
+  ]
+ },
+ "Taliyah": {
+  "id": "Taliyah",
+  "he": 16,
+  "she": 139,
+  "they": 35,
+  "races": [],
+  "region": "shurima",
+  "year": 2016,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "JUNGLE",
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Talon": {
+  "id": "Talon",
+  "he": 25,
+  "she": 0,
+  "they": 2,
+  "races": [],
+  "region": "noxus",
+  "year": 2011,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Assassin"
+  ]
+ },
+ "Taric": {
+  "id": "Taric",
+  "he": 49,
+  "she": 0,
+  "they": 13,
+  "races": [],
+  "region": "mount-targon",
+  "year": 2009,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Tank"
+  ]
+ },
+ "Teemo": {
+  "id": "Teemo",
+  "he": 16,
+  "she": 0,
+  "they": 13,
+  "races": [],
+  "region": "bandle-city",
+  "year": 2009,
+  "res": "Mana",
+  "range": 500,
+  "pos": [
+   "JUNGLE",
+   "SUPPORT",
+   "TOP"
+  ],
+  "tags": [
+   "Marksman",
+   "Mage"
+  ]
+ },
+ "Thresh": {
+  "id": "Thresh",
+  "he": 44,
+  "she": 1,
+  "they": 29,
+  "races": [],
+  "region": "shadow-isles",
+  "year": 2013,
+  "res": "Mana",
+  "range": 450,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Tank"
+  ]
+ },
+ "Tristana": {
+  "id": "Tristana",
+  "he": 1,
+  "she": 35,
+  "they": 20,
+  "races": [],
+  "region": "bandle-city",
+  "year": 2009,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM",
+   "MIDDLE"
+  ],
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ]
+ },
+ "Trundle": {
+  "id": "Trundle",
+  "he": 40,
+  "she": 7,
+  "they": 20,
+  "races": [],
+  "region": "freljord",
+  "year": 2010,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "JUNGLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Tryndamere": {
+  "id": "Tryndamere",
+  "he": 49,
+  "she": 8,
+  "they": 19,
+  "races": [],
+  "region": "freljord",
+  "year": 2009,
+  "res": "Fury",
+  "range": 175,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Twisted Fate": {
+  "id": "TwistedFate",
+  "he": 51,
+  "she": 0,
+  "they": 23,
+  "races": [],
+  "region": "bilgewater",
+  "year": 2009,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "BOTTOM",
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Mage",
+   "Marksman"
+  ]
+ },
+ "Twitch": {
+  "id": "Twitch",
+  "he": 8,
+  "she": 0,
+  "they": 1,
+  "races": [],
+  "region": "zaun",
+  "year": 2009,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ]
+ },
+ "Udyr": {
+  "id": "Udyr",
+  "he": 75,
+  "she": 17,
+  "they": 34,
+  "races": [],
+  "region": "freljord",
+  "year": 2022,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Urgot": {
+  "id": "Urgot",
+  "he": 44,
+  "she": 3,
+  "they": 15,
+  "races": [],
+  "region": "zaun",
+  "year": 2010,
+  "res": "Mana",
+  "range": 350,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Varus": {
+  "id": "Varus",
+  "he": 37,
+  "she": 3,
+  "they": 21,
+  "races": [
+   "Darkin"
+  ],
+  "region": "ionia",
+  "year": 2012,
+  "res": "Mana",
+  "range": 575,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman",
+   "Mage"
+  ]
+ },
+ "Vayne": {
+  "id": "Vayne",
+  "he": 7,
+  "she": 86,
+  "they": 27,
+  "races": [],
+  "region": "demacia",
+  "year": 2011,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM",
+   "TOP"
+  ],
+  "tags": [
+   "Marksman",
+   "Assassin"
+  ]
+ },
+ "Veigar": {
+  "id": "Veigar",
+  "he": 44,
+  "she": 0,
+  "they": 20,
+  "races": [],
+  "region": "bandle-city",
+  "year": 2009,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Vel'Koz": {
+  "id": "Velkoz",
+  "he": 12,
+  "she": 0,
+  "they": 31,
+  "races": [],
+  "region": "void",
+  "year": 2014,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Vex": {
+  "id": "Vex",
+  "he": 6,
+  "she": 49,
+  "they": 14,
+  "races": [],
+  "region": "shadow-isles",
+  "year": 2021,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Vi": {
+  "id": "Vi",
+  "he": 1,
+  "she": 47,
+  "they": 8,
+  "races": [],
+  "region": "piltover",
+  "year": 2012,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Viego": {
+  "id": "Viego",
+  "he": 56,
+  "she": 14,
+  "they": 13,
+  "races": [],
+  "region": "shadow-isles",
+  "year": 2021,
+  "res": "None",
+  "range": 200,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Viktor": {
+  "id": "Viktor",
+  "he": 46,
+  "she": 0,
+  "they": 30,
+  "races": [],
+  "region": "zaun",
+  "year": 2011,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Vladimir": {
+  "id": "Vladimir",
+  "he": 37,
+  "she": 0,
+  "they": 17,
+  "races": [],
+  "region": "noxus",
+  "year": 2010,
+  "res": "Crimson Rush",
+  "range": 450,
+  "pos": [
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Mage",
+   "Fighter"
+  ]
+ },
+ "Volibear": {
+  "id": "Volibear",
+  "he": 40,
+  "she": 4,
+  "they": 17,
+  "races": [],
+  "region": "freljord",
+  "year": 2011,
+  "res": "Mana",
+  "range": 150,
+  "pos": [
+   "JUNGLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Warwick": {
+  "id": "Warwick",
+  "he": 93,
+  "she": 1,
+  "they": 16,
+  "races": [],
+  "region": "zaun",
+  "year": 2009,
+  "res": "Mana",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Xayah": {
+  "id": "Xayah",
+  "he": 21,
+  "she": 44,
+  "they": 28,
+  "races": [
+   "Vastaya"
+  ],
+  "region": "ionia",
+  "year": 2017,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Xerath": {
+  "id": "Xerath",
+  "he": 126,
+  "she": 6,
+  "they": 34,
+  "races": [],
+  "region": "shurima",
+  "year": 2011,
+  "res": "Mana",
+  "range": 525,
+  "pos": [
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ },
+ "Xin Zhao": {
+  "id": "XinZhao",
+  "he": 47,
+  "she": 0,
+  "they": 13,
+  "races": [],
+  "region": "demacia",
+  "year": 2010,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "JUNGLE"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Yasuo": {
+  "id": "Yasuo",
+  "he": 67,
+  "she": 7,
+  "they": 12,
+  "races": [],
+  "region": "ionia",
+  "year": 2013,
+  "res": "Flow",
+  "range": 175,
+  "pos": [
+   "BOTTOM",
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Yone": {
+  "id": "Yone",
+  "he": 71,
+  "she": 0,
+  "they": 19,
+  "races": [],
+  "region": "ionia",
+  "year": 2020,
+  "res": "Flow",
+  "range": 175,
+  "pos": [
+   "MIDDLE",
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Assassin"
+  ]
+ },
+ "Yorick": {
+  "id": "Yorick",
+  "he": 65,
+  "she": 0,
+  "they": 30,
+  "races": [],
+  "region": "shadow-isles",
+  "year": 2011,
+  "res": "Mana",
+  "range": 175,
+  "pos": [
+   "TOP"
+  ],
+  "tags": [
+   "Fighter",
+   "Tank"
+  ]
+ },
+ "Yunara": {
+  "id": "Yunara",
+  "he": 14,
+  "she": 13,
+  "they": 31,
+  "races": [],
+  "region": "ionia",
+  "year": 2025,
+  "res": "Mana",
+  "range": 575,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Yuumi": {
+  "id": "Yuumi",
+  "he": 3,
+  "she": 37,
+  "they": 21,
+  "races": [],
+  "region": "bandle-city",
+  "year": 2019,
+  "res": "Mana",
+  "range": 425,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Zaahen": {
+  "id": "Zaahen",
+  "he": 19,
+  "she": 6,
+  "they": 26,
+  "races": [
+   "Darkin"
+  ],
+  "region": "unaffiliated",
+  "year": 2025,
+  "res": "Mana",
+  "range": 175,
+  "pos": [],
+  "tags": [
+   "Fighter"
+  ]
+ },
+ "Zac": {
+  "id": "Zac",
+  "he": 48,
+  "she": 1,
+  "they": 58,
+  "races": [],
+  "region": "zaun",
+  "year": 2013,
+  "res": "None",
+  "range": 175,
+  "pos": [
+   "JUNGLE",
+   "SUPPORT",
+   "TOP"
+  ],
+  "tags": [
+   "Tank",
+   "Fighter"
+  ]
+ },
+ "Zed": {
+  "id": "Zed",
+  "he": 52,
+  "she": 0,
+  "they": 16,
+  "races": [],
+  "region": "ionia",
+  "year": 2012,
+  "res": "Energy",
+  "range": 125,
+  "pos": [
+   "JUNGLE",
+   "MIDDLE"
+  ],
+  "tags": [
+   "Assassin"
+  ]
+ },
+ "Zeri": {
+  "id": "Zeri",
+  "he": 0,
+  "she": 76,
+  "they": 31,
+  "races": [],
+  "region": "zaun",
+  "year": 2022,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM"
+  ],
+  "tags": [
+   "Marksman"
+  ]
+ },
+ "Ziggs": {
+  "id": "Ziggs",
+  "he": 21,
+  "she": 1,
+  "they": 5,
+  "races": [],
+  "region": "zaun",
+  "year": 2012,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "BOTTOM",
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Zilean": {
+  "id": "Zilean",
+  "he": 35,
+  "she": 0,
+  "they": 22,
+  "races": [],
+  "region": "unaffiliated",
+  "year": 2009,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Support",
+   "Mage"
+  ]
+ },
+ "Zoe": {
+  "id": "Zoe",
+  "he": 11,
+  "she": 41,
+  "they": 12,
+  "races": [],
+  "region": "mount-targon",
+  "year": 2017,
+  "res": "Mana",
+  "range": 550,
+  "pos": [
+   "MIDDLE"
+  ],
+  "tags": [
+   "Mage"
+  ]
+ },
+ "Zyra": {
+  "id": "Zyra",
+  "he": 0,
+  "she": 18,
+  "they": 26,
+  "races": [],
+  "region": "ixtal",
+  "year": 2012,
+  "res": "Mana",
+  "range": 575,
+  "pos": [
+   "SUPPORT"
+  ],
+  "tags": [
+   "Mage",
+   "Support"
+  ]
+ }
+}

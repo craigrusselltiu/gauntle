@@ -1,0 +1,10 @@
+Darkin: Aatrox,Naafiri,Varus,Rhaast,Zaahen,Kayn
+Vastaya: Ahri,Aurora,Neeko,Nami,Rakan,Xayah,Rengar,Sett,Wukong
+Yordle: Corki,Fizz,Gnar,Heimerdinger,Kennen,Kled,Lulu,Poppy,Rumble,Teemo,Tristana,Veigar,Vex,Ziggs
+Voidborn: Bel'Veth,Cho'Gath,Kha'Zix,Kog'Maw,Rek'Sai,Vel'Koz,Malzahar,Kassadin,Kai'Sa
+Undead: Amumu,Hecarim,Kalista,Karthus,Mordekaiser,Sion,Thresh,Viego,Pyke,Nautilus
+Celestial or god: Aurelion Sol,Bard,Kayle,Morgana,Ornn,Volibear,Anivia,Kindred,Soraka,Zoe,Janna,Diana,Leona,Pantheon,Taric
+Spirit or demon: Evelynn,Fiddlesticks,Nocturne,Tahm Kench,Ivern,Lillia,Shaco,Maokai
+Beast or monster: Alistar,Rammus,Skarner,Twitch,Warwick,Trundle,Cassiopeia,Elise,Zyra,Shyvana,Smolder,Yuumi,Nunu & Willump
+Construct: Blitzcrank,Galio,Malphite,Orianna,Briar,Zac
+Ascended: Azir,Nasus,Renekton,Xerath

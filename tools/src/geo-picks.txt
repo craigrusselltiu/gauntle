@@ -1,0 +1,80 @@
+Paris, France: Paris 19
+London, United Kingdom: London 4
+New York, United States: New York 1
+Reykjavik, Iceland: Reykjavik 23
+Tokyo, Japan: Tokyo 7
+Rio de Janeiro, Brazil: Rio de Janeiro 0
+Cape Town, South Africa: Cape Town 0
+Auckland, New Zealand: Auckland 18
+Singapore: Singapore 2
+Bangkok, Thailand: Bangkok 21
+Hanoi, Vietnam: Hanoi 15
+Ho Chi Minh City, Vietnam: Ho Chi Minh City 35
+Jakarta, Indonesia: Jakarta 36
+Manila, Philippines: Manila 38
+Seoul, South Korea: Seoul 10
+Hong Kong: Hong Kong 2
+Taipei, Taiwan: Taipei 30
+Kathmandu, Nepal: Kathmandu 28
+Colombo, Sri Lanka: Colombo 22
+Dhaka, Bangladesh: Dhaka 37
+Dubai, United Arab Emirates: Dubai 14
+Istanbul, Turkey: Istanbul 39
+Amman, Jordan: Amman 2
+Tbilisi, Georgia: Tbilisi 5
+Moscow, Russia: Moscow 20
+Near Kyiv, Ukraine: Kyiv 18
+Near Prague, Czechia: Prague 2
+Vienna, Austria: Vienna 24
+Budapest, Hungary: Budapest 29
+Rome, Italy: Rome 6
+Venice, Italy: Venice 13
+Athens, Greece: Athens 38
+Near Madrid, Spain: Madrid 2
+Lisbon, Portugal: Lisbon 0
+Edinburgh, United Kingdom: Edinburgh 0
+Amsterdam, Netherlands: Amsterdam 30
+Copenhagen, Denmark: Copenhagen 15
+Stockholm, Sweden: Stockholm 13
+Helsinki, Finland: Helsinki 1
+Tallinn, Estonia: Tallinn 16
+Riga, Latvia: Riga 7
+Near Zurich, Switzerland: Zurich 13
+San Francisco, United States: San Francisco 10
+Los Angeles, United States: Los Angeles 20
+Seattle, United States: Seattle 25
+Vancouver, Canada: Vancouver 0
+Toronto, Canada: Toronto 12
+Montreal, Canada: Montreal 3
+Miami, United States: Miami 13
+Las Vegas, United States: Las Vegas 39
+Honolulu, United States: Honolulu 35
+Anchorage, United States: Anchorage 10
+Mexico City, Mexico: Mexico City 17
+Havana, Cuba: Havana 7
+Guatemala City, Guatemala: Guatemala City 35
+San Jose, Costa Rica: San Jose CR 5
+Quito, Ecuador: Quito 0
+Lima, Peru: Lima 5
+Near Cusco, Peru: Cusco 9
+Santiago, Chile: Santiago 1
+Sao Paulo, Brazil: Sao Paulo 1
+Buenos Aires, Argentina: Buenos Aires 0
+Lagos, Nigeria: Lagos 28
+Dakar, Senegal: Dakar 1
+Marrakesh, Morocco: Marrakesh 19
+Addis Ababa, Ethiopia: Addis Ababa 23
+Dar es Salaam, Tanzania: Dar es Salaam 18
+Zanzibar, Tanzania: Zanzibar 16
+Near Johannesburg, South Africa: Johannesburg 19
+Antananarivo, Madagascar: Antananarivo 38
+Tashkent, Uzbekistan: Tashkent 0
+Yerevan, Armenia: Yerevan 18
+Belgrade, Serbia: Belgrade 1
+Bucharest, Romania: Bucharest 36
+Sofia, Bulgaria: Sofia 28
+Hobart, Australia: Hobart 5
+Kuala Lumpur, Malaysia: Kuala Lumpur 38
+Phnom Penh, Cambodia: Phnom Penh 11
+Near Salt Lake City, United States: Salt Lake City 0
+Porto, Portugal: Porto 5

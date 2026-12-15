@@ -1,0 +1,526 @@
+Bohemian Rhapsody | Queen
+Don't Stop Me Now | Queen
+Another One Bites the Dust | Queen
+We Will Rock You | Queen
+Under Pressure | Queen
+Billie Jean | Michael Jackson
+Beat It | Michael Jackson
+Thriller | Michael Jackson
+Smooth Criminal | Michael Jackson
+Don't Stop 'Til You Get Enough | Michael Jackson
+I Want You Back | Jackson 5
+Hey Jude | Beatles
+Here Comes the Sun | Beatles
+Come Together | Beatles
+Let It Be | Beatles
+Twist and Shout | Beatles
+Yesterday | Beatles
+Dancing Queen | ABBA
+Mamma Mia | ABBA
+Gimme! Gimme! Gimme! | ABBA
+Hotel California | Eagles
+Africa | TOTO
+Hold the Line | TOTO
+Take On Me | a-ha
+Sweet Child O' Mine | Guns N' Roses
+Welcome to the Jungle | Guns N' Roses
+Paradise City | Guns N' Roses
+Smells Like Teen Spirit | Nirvana
+Come as You Are | Nirvana
+Heart-Shaped Box | Nirvana
+Wonderwall | Oasis
+Don't Look Back in Anger | Oasis
+Creep | Radiohead
+Karma Police | Radiohead
+Song 2 | Blur
+Back In Black | AC/DC
+Highway to Hell | AC/DC
+Thunderstruck | AC/DC
+T.N.T. | AC/DC
+Eye of the Tiger | Survivor
+Livin' On a Prayer | Bon Jovi
+You Give Love a Bad Name | Bon Jovi
+It's My Life | Bon Jovi
+Don't Stop Believin' | Journey
+The Final Countdown | Europe
+Every Breath You Take | Police
+Roxanne | Police
+Message in a Bottle | Police
+Sweet Dreams (Are Made of This) | Eurythmics
+Tainted Love | Soft Cell
+Blue Monday | New Order
+Love Will Tear Us Apart | Joy Division
+Just Like Heaven | Cure
+Friday I'm In Love | Cure
+There Is a Light That Never Goes Out | Smiths
+This Charming Man | Smiths
+Running Up That Hill | Kate Bush
+Wuthering Heights | Kate Bush
+Never Gonna Give You Up | Rick Astley
+Wake Me Up Before You Go-Go | Wham!
+Last Christmas | Wham!
+Careless Whisper | George Michael
+Faith | George Michael
+Girls Just Want to Have Fun | Cyndi Lauper
+Time After Time | Cyndi Lauper
+Like a Prayer | Madonna
+Material Girl | Madonna
+Vogue | Madonna
+Hung Up | Madonna
+I Wanna Dance with Somebody | Whitney Houston
+I Will Always Love You | Whitney Houston
+Purple Rain | Prince
+When Doves Cry | Prince
+Kiss | Prince
+Born in the U.S.A. | Bruce Springsteen
+Dancing In the Dark | Bruce Springsteen
+Summer of '69 | Bryan Adams
+In the Air Tonight | Phil Collins
+You Can't Hurry Love | Phil Collins
+Down Under | Men At Work
+Total Eclipse of the Heart | Bonnie Tyler
+Holding Out for a Hero | Bonnie Tyler
+Footloose | Kenny Loggins
+Danger Zone | Kenny Loggins
+Ghostbusters | Ray Parker Jr.
+The Power of Love | Huey Lewis
+Maneater | Daryl Hall & John Oates
+You Make My Dreams | Daryl Hall & John Oates
+Jessie's Girl | Rick Springfield
+Come On Eileen | Dexys Midnight Runners
+Don't You (Forget About Me) | Simple Minds
+With or Without You | U2
+Beautiful Day | U2
+Where the Streets Have No Name | U2
+Burning Down the House | Talking Heads
+Psycho Killer | Talking Heads
+Once in a Lifetime | Talking Heads
+Heroes | David Bowie
+Let's Dance | David Bowie
+Space Oddity | David Bowie
+Starman | David Bowie
+Rocket Man | Elton John
+Tiny Dancer | Elton John
+I'm Still Standing | Elton John
+Bennie and the Jets | Elton John
+Piano Man | Billy Joel
+Uptown Girl | Billy Joel
+We Didn't Start the Fire | Billy Joel
+Superstition | Stevie Wonder
+Isn't She Lovely | Stevie Wonder
+Signed, Sealed, Delivered | Stevie Wonder
+September | Earth, Wind & Fire
+Boogie Wonderland | Earth, Wind & Fire
+Le Freak | CHIC
+Good Times | CHIC
+I Will Survive | Gloria Gaynor
+Stayin' Alive | Bee Gees
+How Deep Is Your Love | Bee Gees
+Y.M.C.A. | Village People
+Play That Funky Music | Wild Cherry
+Kung Fu Fighting | Carl Douglas
+Dreams | Fleetwood Mac
+Go Your Own Way | Fleetwood Mac
+The Chain | Fleetwood Mac
+Everywhere | Fleetwood Mac
+Landslide | Fleetwood Mac
+Stairway to Heaven | Led Zeppelin
+Whole Lotta Love | Led Zeppelin
+Immigrant Song | Led Zeppelin
+Kashmir | Led Zeppelin
+Smoke On the Water | Deep Purple
+Paranoid | Black Sabbath
+Iron Man | Black Sabbath
+Crazy Train | Ozzy Osbourne
+Enter Sandman | Metallica
+Master of Puppets | Metallica
+Nothing Else Matters | Metallica
+Ace of Spades | Motorhead
+The Number of the Beast | Iron Maiden
+Run to the Hills | Iron Maiden
+Baba O'Riley | Who
+My Generation | Who
+Paint It, Black | Rolling Stones
+Gimme Shelter | Rolling Stones
+(I Can't Get No) Satisfaction | Rolling Stones
+Start Me Up | Rolling Stones
+Sympathy for the Devil | Rolling Stones
+Fortunate Son | Creedence Clearwater Revival
+Bad Moon Rising | Creedence Clearwater Revival
+Have You Ever Seen the Rain | Creedence Clearwater Revival
+Sweet Home Alabama | Lynyrd Skynyrd
+Free Bird | Lynyrd Skynyrd
+More Than a Feeling | Boston
+Carry on Wayward Son | Kansas
+Another Brick in the Wall, Pt. 2 | Pink Floyd
+Wish You Were Here | Pink Floyd
+Money | Pink Floyd
+Comfortably Numb | Pink Floyd
+Walk This Way | Aerosmith
+Dream On | Aerosmith
+I Don't Want to Miss a Thing | Aerosmith
+Purple Haze | Jimi Hendrix
+All Along the Watchtower | Jimi Hendrix
+Light My Fire | Doors
+Break On Through | Doors
+Good Vibrations | Beach Boys
+Wouldn't It Be Nice | Beach Boys
+California Dreamin' | Mamas & The Papas
+Brown Eyed Girl | Van Morrison
+Sweet Caroline | Neil Diamond
+Respect | Aretha Franklin
+I Say a Little Prayer | Aretha Franklin
+Ain't No Mountain High Enough | Marvin Gaye
+I Heard It Through the Grapevine | Marvin Gaye
+My Girl | Temptations
+Stand By Me | Ben E. King
+Superfreak | Rick James
+I Got You (I Feel Good) | James Brown
+Johnny B. Goode | Chuck Berry
+Jailhouse Rock | Elvis Presley
+Suspicious Minds | Elvis Presley
+Hound Dog | Elvis Presley
+Ring of Fire | Johnny Cash
+Hurt | Johnny Cash
+Jolene | Dolly Parton
+9 to 5 | Dolly Parton
+Take Me Home, Country Roads | John Denver
+The Gambler | Kenny Rogers
+American Pie | Don McLean
+What a Wonderful World | Louis Armstrong
+Feeling Good | Nina Simone
+Fly Me to the Moon | Frank Sinatra
+My Way | Frank Sinatra
+Three Little Birds | Bob Marley
+No Woman, No Cry | Bob Marley
+Is This Love | Bob Marley
+Red Red Wine | UB40
+Sultans of Swing | Dire Straits
+Money for Nothing | Dire Straits
+Barracuda | Heart
+Heart of Glass | Blondie
+Call Me | Blondie
+One Way or Another | Blondie
+I Love Rock 'N Roll | Joan Jett
+Blitzkrieg Bop | Ramones
+Should I Stay or Should I Go | Clash
+London Calling | Clash
+Anarchy in the U.K. | Sex Pistols
+Basket Case | Green Day
+American Idiot | Green Day
+Boulevard of Broken Dreams | Green Day
+Good Riddance (Time of Your Life) | Green Day
+All the Small Things | blink-182
+What's My Age Again? | blink-182
+I Miss You | blink-182
+The Kids Aren't Alright | Offspring
+Self Esteem | Offspring
+In Too Deep | Sum 41
+Sk8er Boi | Avril Lavigne
+Complicated | Avril Lavigne
+Teenage Dirtbag | Wheatus
+Buddy Holly | Weezer
+Island In the Sun | Weezer
+Say It Ain't So | Weezer
+Mr. Brightside | Killers
+Somebody Told Me | Killers
+When You Were Young | Killers
+Take Me Out | Franz Ferdinand
+Seven Nation Army | White Stripes
+Fell in Love with a Girl | White Stripes
+Last Nite | Strokes
+Reptilia | Strokes
+Do I Wanna Know? | Arctic Monkeys
+I Bet You Look Good On the Dancefloor | Arctic Monkeys
+505 | Arctic Monkeys
+Everlong | Foo Fighters
+The Pretender | Foo Fighters
+Best of You | Foo Fighters
+Californication | Red Hot Chili Peppers
+Under the Bridge | Red Hot Chili Peppers
+Can't Stop | Red Hot Chili Peppers
+Scar Tissue | Red Hot Chili Peppers
+Killing in the Name | Rage Against the Machine
+Black Hole Sun | Soundgarden
+Alive | Pearl Jam
+Even Flow | Pearl Jam
+Man in the Box | Alice In Chains
+Zombie | Cranberries
+Linger | Cranberries
+Losing My Religion | R.E.M.
+Everybody Hurts | R.E.M.
+Today | Smashing Pumpkins
+1979 | Smashing Pumpkins
+Bitter Sweet Symphony | Verve
+Torn | Natalie Imbruglia
+Ironic | Alanis Morissette
+You Oughta Know | Alanis Morissette
+Iris | Goo Goo Dolls
+Semi-Charmed Life | Third Eye Blind
+All Star | Smash Mouth
+Kiss Me | Sixpence None the Richer
+In the End | Linkin Park
+Numb | Linkin Park
+One Step Closer | Linkin Park
+What I've Done | Linkin Park
+Chop Suey! | System Of A Down
+Toxicity | System Of A Down
+Last Resort | Papa Roach
+Bring Me to Life | Evanescence
+How You Remind Me | Nickelback
+Photograph | Nickelback
+Duality | Slipknot
+Welcome to the Black Parade | My Chemical Romance
+I'm Not Okay (I Promise) | My Chemical Romance
+Sugar, We're Goin Down | Fall Out Boy
+Thnks fr th Mmrs | Fall Out Boy
+I Write Sins Not Tragedies | Panic! At the Disco
+High Hopes | Panic! At the Disco
+Misery Business | Paramore
+Still Into You | Paramore
+Dear Maria, Count Me In | All Time Low
+Yellow | Coldplay
+Clocks | Coldplay
+Viva la Vida | Coldplay
+Fix You | Coldplay
+The Scientist | Coldplay
+Chasing Cars | Snow Patrol
+Sex On Fire | Kings of Leon
+Use Somebody | Kings of Leon
+Supermassive Black Hole | Muse
+Starlight | Muse
+Hysteria | Muse
+Feel Good Inc. | Gorillaz
+Clint Eastwood | Gorillaz
+On Melancholy Hill | Gorillaz
+Kids | MGMT
+Electric Feel | MGMT
+Pumped Up Kicks | Foster the People
+Radioactive | Imagine Dragons
+Believer | Imagine Dragons
+Stressed Out | Twenty One Pilots
+Ride | Twenty One Pilots
+Ho Hey | Lumineers
+Little Lion Man | Mumford & Sons
+Somebody That I Used to Know | Gotye
+The Less I Know the Better | Tame Impala
+Baby One More Time | Britney Spears
+Toxic | Britney Spears
+Oops!...I Did It Again | Britney Spears
+Gimme More | Britney Spears
+I Want It That Way | Backstreet Boys
+Everybody (Backstreet's Back) | Backstreet Boys
+Bye Bye Bye | NSYNC
+Wannabe | Spice Girls
+Barbie Girl | Aqua
+Blue (Da Ba Dee) | Eiffel 65
+Mambo No. 5 | Lou Bega
+Livin' la Vida Loca | Ricky Martin
+Smooth | Santana
+Genie In a Bottle | Christina Aguilera
+Can't Get You Out of My Head | Kylie Minogue
+Murder On the Dancefloor | Sophie Ellis-Bextor
+A Thousand Miles | Vanessa Carlton
+Unwritten | Natasha Bedingfield
+No Scrubs | TLC
+Waterfalls | TLC
+Say My Name | Destiny's Child
+Survivor | Destiny's Child
+Crazy In Love | Beyonce
+Single Ladies (Put a Ring on It) | Beyonce
+Halo | Beyonce
+Umbrella | Rihanna
+Don't Stop the Music | Rihanna
+We Found Love | Rihanna
+Diamonds | Rihanna
+Since U Been Gone | Kelly Clarkson
+Hips Don't Lie | Shakira
+Whenever, Wherever | Shakira
+Poker Face | Lady Gaga
+Bad Romance | Lady Gaga
+Just Dance | Lady Gaga
+Shallow | Lady Gaga
+Firework | Katy Perry
+Teenage Dream | Katy Perry
+Roar | Katy Perry
+TiK ToK | Kesha
+Call Me Maybe | Carly Rae Jepsen
+Royals | Lorde
+Green Light | Lorde
+Rolling In the Deep | Adele
+Someone Like You | Adele
+Hello | Adele
+Back to Black | Amy Winehouse
+Rehab | Amy Winehouse
+Valerie | Mark Ronson
+Uptown Funk | Mark Ronson
+Just the Way You Are | Bruno Mars
+Locked Out of Heaven | Bruno Mars
+24K Magic | Bruno Mars
+Shake It Off | Taylor Swift
+Blank Space | Taylor Swift
+Love Story | Taylor Swift
+Cruel Summer | Taylor Swift
+Anti-Hero | Taylor Swift
+Shape of You | Ed Sheeran
+Perfect | Ed Sheeran
+Bad Habits | Ed Sheeran
+Sorry | Justin Bieber
+Baby | Justin Bieber
+What Makes You Beautiful | One Direction
+As It Was | Harry Styles
+Watermelon Sugar | Harry Styles
+Blinding Lights | Weeknd
+Can't Feel My Face | Weeknd
+Starboy | Weeknd
+Save Your Tears | Weeknd
+Levitating | Dua Lipa
+New Rules | Dua Lipa
+Don't Start Now | Dua Lipa
+bad guy | Billie Eilish
+Ocean Eyes | Billie Eilish
+BIRDS OF A FEATHER | Billie Eilish
+drivers license | Olivia Rodrigo
+good 4 u | Olivia Rodrigo
+thank u, next | Ariana Grande
+7 rings | Ariana Grande
+Flowers | Miley Cyrus
+Wrecking Ball | Miley Cyrus
+Party In the U.S.A. | Miley Cyrus
+Dance Monkey | Tones And I
+Espresso | Sabrina Carpenter
+Good Luck, Babe! | Chappell Roan
+Pink Pony Club | Chappell Roan
+Lose Yourself | Eminem
+The Real Slim Shady | Eminem
+Without Me | Eminem
+Stan | Eminem
+In Da Club | 50 Cent
+Candy Shop | 50 Cent
+Still D.R.E. | Dr. Dre
+Nuthin' but a G Thang | Dr. Dre
+Drop It Like It's Hot | Snoop Dogg
+California Love | 2Pac
+Changes | 2Pac
+Juicy | Notorious B.I.G.
+Hypnotize | Notorious B.I.G.
+Empire State of Mind | JAY-Z
+99 Problems | JAY-Z
+Gold Digger | Kanye West
+Stronger | Kanye West
+Heartless | Kanye West
+Hey Ya! | Outkast
+Ms. Jackson | Outkast
+Gangsta's Paradise | Coolio
+Jump Around | House of Pain
+Ice Ice Baby | Vanilla Ice
+U Can't Touch This | MC Hammer
+It Was a Good Day | Ice Cube
+Killing Me Softly | Fugees
+Doo Wop (That Thing) | Lauryn Hill
+Yeah! | USHER
+Get Ur Freak On | Missy Elliott
+Work It | Missy Elliott
+HUMBLE. | Kendrick Lamar
+Swimming Pools (Drank) | Kendrick Lamar
+Not Like Us | Kendrick Lamar
+Hotline Bling | Drake
+God's Plan | Drake
+Super Bass | Nicki Minaj
+SICKO MODE | Travis Scott
+Old Town Road | Lil Nas X
+Thrift Shop | Macklemore
+Hey, Soul Sister | Train
+Crazy | Gnarls Barkley
+Pony | Ginuwine
+Gangnam Style | PSY
+Dynamite | BTS
+Butter | BTS
+Macarena | Los Del Rio
+Despacito | Luis Fonsi
+Gasolina | Daddy Yankee
+One More Time | Daft Punk
+Around the World | Daft Punk
+Get Lucky | Daft Punk
+Harder, Better, Faster, Stronger | Daft Punk
+Sandstorm | Darude
+Levels | Avicii
+Wake Me Up | Avicii
+Titanium | David Guetta
+Don't You Worry Child | Swedish House Mafia
+Animals | Martin Garrix
+Scary Monsters and Nice Sprites | Skrillex
+Strobe | deadmau5
+Ghosts 'n' Stuff | deadmau5
+Praise You | Fatboy Slim
+The Rockafeller Skank | Fatboy Slim
+Firestarter | Prodigy
+Breathe | Prodigy
+Block Rockin' Beats | Chemical Brothers
+Teardrop | Massive Attack
+Unfinished Sympathy | Massive Attack
+Midnight City | M83
+Freed from Desire | Gala
+What Is Love | Haddaway
+Rhythm Is a Dancer | Snap!
+Pump Up the Jam | Technotronic
+Show Me Love | Robin S
+D.A.N.C.E. | Justice
+Heads Will Roll | Yeah Yeah Yeahs
+Maps | Yeah Yeah Yeahs
+Dog Days Are Over | Florence
+Chandelier | Sia
+Cheap Thrills | Sia
+Happy | Pharrell Williams
+I Gotta Feeling | Black Eyed Peas
+Where Is the Love? | Black Eyed Peas
+Fireflies | Owl City
+Counting Stars | OneRepublic
+Moves Like Jagger | Maroon 5
+This Love | Maroon 5
+Sugar | Maroon 5
+Hey There Delilah | Plain White T's
+You're Beautiful | James Blunt
+I'm Yours | Jason Mraz
+Riptide | Vance Joy
+Take Me to Church | Hozier
+Sweater Weather | Neighbourhood
+Heat Waves | Glass Animals
+Little Talks | Of Monsters and Men
+Safe and Sound | Capital Cities
+Home | Edward Sharpe
+Float On | Modest Mouse
+Dani California | Red Hot Chili Peppers
+You Spin Me Round | Dead Or Alive
+Video Killed the Radio Star | Buggles
+99 Luftballons | Nena
+Rock Me Amadeus | Falco
+Walking on Sunshine | Katrina
+Walk Like an Egyptian | Bangles
+Come On Feel the Noise | Quiet Riot
+We're Not Gonna Take It | Twisted Sister
+Pour Some Sugar On Me | Def Leppard
+Rebel Yell | Billy Idol
+White Wedding | Billy Idol
+Jump | Van Halen
+Panama | Van Halen
+I Was Made for Lovin' You | Kiss
+Mr. Blue Sky | Electric Light Orchestra
+Don't Bring Me Down | Electric Light Orchestra
+Hooked on a Feeling | Blue Swede
+Spirit In the Sky | Norman Greenbaum
+Escape (The Pina Colada Song) | Rupert Holmes
+Lovely Day | Bill Withers
+Ain't No Sunshine | Bill Withers
+Let's Stay Together | Al Green
+Tom's Diner | Suzanne Vega
+Fast Car | Tracy Chapman
+What's Up? | 4 Non Blondes
+Nothing Compares 2 U | Sinead O'Connor
+My Heart Will Go On | Celine Dion
+All I Want for Christmas Is You | Mariah Carey
+Fantasy | Mariah Carey
+A Bar Song (Tipsy) | Shaboozey
+Beautiful Things | Benson Boone
+Too Sweet | Hozier
+APT. | ROSE

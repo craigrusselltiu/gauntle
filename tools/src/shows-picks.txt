@@ -1,0 +1,70 @@
+Breaking Bad: 60,53,16,51,8
+Better Call Saul: 54,29,35,20,46
+Game of Thrones: 28,53,22,38,48
+House of the Dragon: 8,5,23,19,17
+The Office: 128,160,195,125,8
+Parks and Recreation: 49,117,31,122,73
+Brooklyn Nine-Nine: 82,114,109,122,23
+Friends: 60,201,181,139,116
+Seinfeld: 25,158,72,15,63
+How I Met Your Mother: 80,164,97,188,50
+The Big Bang Theory: 247,166,185,207,203
+Community: 104,69,36,50,0
+Arrested Development: 15,58,23,78,52
+It's Always Sunny in Philadelphia: 29,184,118,103,20
+Modern Family: 30,179,195,161,16
+Scrubs: 100,171,87,134,58
+House: 76,100,148,163,31
+Grey's Anatomy: 11,380,134,294,52
+Lost: 3,79,104,57,14
+The Walking Dead: 35,62,81,45,83
+Stranger Things: 27,18,11,22,3
+Squid Game: 9,17,10,4,0
+Black Mirror: 16,22,7,31,1
+Peaky Blinders: 22,21,19,17,11
+Sherlock: 3,1,5,8,4
+Doctor Who: 119,40,141,51,80
+The Crown: 56,51,44,24,27
+Downton Abbey: 38,34,25,41,42
+Fleabag: 10,4,9,7,0
+The IT Crowd: 9,20,13,15,1
+Ted Lasso: 29,2,14,37,21
+Severance: 3,7,11,5,2
+Succession: 33,31,7,9,17
+The Sopranos: 6,71,53,27,18
+The Wire: 58,25,55,19,30
+Mad Men: 89,87,32,22,39
+Dexter: 30,28,48,2,31
+Homeland: 19,80,45,33,64
+24: 34,69,77,58,23
+Prison Break: 34,87,33,7,60
+Suits: 108,100,72,95,4
+The Boys: 20,28,30,9,39
+The Mandalorian: 7,12,15,22,23
+Andor: 17,14,3,10,23
+The Last of Us: 2,7,6,3,11
+The Bear: 45,33,25,11,0
+Chernobyl: 3,2,1,4,0
+True Detective: 25,21,12,13,3
+Fargo: 35,39,27,3,6
+Westworld: 26,33,15,9,2
+The X-Files: 74,108,117,50,136
+Twin Peaks: 45,8,17,24,3
+Buffy the Vampire Slayer: 120,107,88,127,75
+Supernatural: 36,158,81,172,312
+The Witcher: 11,10,16,12,18
+Firefly: 7,6,5,12,0
+Battlestar Galactica: 51,13,27,58,67
+Star Trek: The Next Generation: 111,144,58,94,9
+Malcolm in the Middle: 129,133,58,81,38
+Gilmore Girls: 103,131,140,49,27
+Gossip Girl: 97,55,72,57,17
+Schitt's Creek: 35,71,41,77,2
+The Good Place: 11,20,14,12,29
+Yellowjackets: 26,27,11,8,19
+Wednesday: 5,9,13,2,0
+Bridgerton: 6,29,18,13,26
+Vikings: 63,82,40,60,9
+Narcos: 6,27,13,17,2
+Ozark: 7,41,11,1,0
+La casa de papel: 14,12,17,38,2
