@@ -1,20 +1,20 @@
 # Gauntle
 
-The real daily Wordle, the real Krillion or Noillirk, and three more puzzles. One attempt, the same card for everyone. Send a link and settle it one on one.
+The day's Wordle answer, the day's Noillirk or Krillion Daily, and three more puzzles. One attempt, the same card for everyone. Send a link and settle it one on one.
 
 **Play:** https://craigrusselltiu.github.io/gauntle/
 
 ## How it works
 
-1. The day's [Wordle](https://www.nytimes.com/games/wordle/index.html).
-2. The day's [Krillion](https://krillion.io) or [Noillirk](https://noillirk.com), on a coin toss.
+1. The day's Wordle answer, on Gauntle's own board.
+2. The day's Noillirk or Krillion Daily, from [Crowdict](https://crowdict.com), on a coin toss.
 3. A video game round: a League of Legends champion, a Pokemon silhouette, a Minecraft recipe or a screenshot.
 4. A song, starting from a tenth of a second.
 5. A tiebreaker: a TV still, a film's cast, a street view, a country outline, word groups, an equation or a timeline.
 
 Each round scores 0 to 100. The higher score takes the round, and most rounds takes the day. A new card starts at midnight where you are.
 
-The first two are played on their own sites: press the button, play, then paste the result you copied. Gauntle checks that the puzzle number is today's. If you have already played, paste that result. Krillion changes at midnight in New York, so on its days round 2 may open later than the rest of the card; the other rounds can be played first.
+Round 2 runs inside the page, but Crowdict cannot pass the score on, so you enter the points it shows you.
 
 To duel, press **Challenge a rival** and send the link. It works every day from then on and keeps the series score. Each player should stick to one browser, because that is where the seat in the duel is kept.
 
@@ -50,9 +50,13 @@ This rewrites only days that have not started. `--all` rewrites every day, inclu
 
 The `tools/fetch-*.mjs` scripts refresh the data in `tools/cache`.
 
+## The daily word
+
+`.github/workflows/words.yml` runs `tools/fetch-words.mjs` every day and commits the next few answers. If it fails, GitHub emails the owner; there are about three days to fix it before round 1 has no word.
+
 ## Credits
 
-Wordle belongs to The New York Times, and Krillion and Noillirk to their makers. Gauntle links to them and holds none of their puzzles. The other rounds are a fan-made tribute to Loldle, Pokedle, Minecraftle, Framed, Heardle, GeoGuessr, Worldle, Connections, Nerdle and Chronophoto-style timelines. Gauntle is not affiliated with any of these games.
+Wordle belongs to The New York Times; Gauntle uses its daily answer on its own board. Noillirk and Krillion Daily are [Crowdict](https://crowdict.com)'s, shown in a frame. The other rounds are a fan-made tribute to Loldle, Pokedle, Minecraftle, Framed, Heardle, GeoGuessr, Worldle, Connections, Nerdle and Chronophoto-style timelines. Gauntle is not affiliated with any of these games.
 
 - Song previews: Apple iTunes Search API. Songs belong to their artists and labels.
 - TV stills: [TVmaze](https://www.tvmaze.com), CC BY-SA 4.0. Game screenshots: Steam store pages. Both belong to their owners.

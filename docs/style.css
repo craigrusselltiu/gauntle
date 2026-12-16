@@ -141,12 +141,8 @@ footer { padding: 18px 20px; color: var(--soft); font-size: 14px; text-align: ce
 .hints:empty { display: none; }
 .hints span { background: var(--near); padding: 4px 12px; font-weight: 700; }
 
-/* Wordle, Krillion and Noillirk, played on their own sites */
-.arena.wordle, .arena.krillion, .arena.noillirk { display: grid; justify-items: center; gap: 12px; }
-a.solid { display: inline-grid; place-items: center; text-decoration: none; }
-a.solid:hover { background: #333c49; }
-.arena .picker:has(+ .note) { width: 100%; }
-.pasted { max-width: 100%; padding: 16px 22px; background: var(--sheet); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Noillirk and Krillion Daily */
+.arena iframe { display: block; width: 100%; height: min(720px, 88vh); border: 0; background: var(--sheet); }
 
 /* Champion */
 .scroll { overflow-x: auto; margin-top: 10px; }
@@ -269,6 +265,5 @@ figcaption { font-size: 14px; font-weight: 700; padding-top: 4px; max-width: 142
   .champs tr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-bottom: 12px; }
   .champs tbody th, .champs td { width: auto; height: 68px; display: grid; place-content: center; }
   .champs td::before { content: attr(data-label); font-weight: 400; font-size: 12px; }
-  .recap li { grid-template-columns: 40px 1fr; } .recap i { grid-column: 2; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }

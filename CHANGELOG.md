@@ -2,6 +2,18 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## v1.2.0 - 2026-12-16
+
+### Changed
+
+- Every round is played inside Gauntle. Round 1 uses the day's Wordle answer on Gauntle's own board, and round 2 shows the day's Noillirk or Krillion Daily from Crowdict in the page.
+- Every round is open as soon as the card changes at midnight. Nothing waits for New York any more.
+- You enter your round 2 points as a number.
+
+### Removed
+
+- Pasting results from the Wordle, Krillion and Noillirk sites.
+
 ## v1.1.0 - 2026-12-16
 
 ### Added

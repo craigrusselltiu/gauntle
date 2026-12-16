@@ -1,34 +1,34 @@
 # Gauntle
 
-A daily one-on-one gauntlet of five short puzzles, starting with the real Wordle and the real Krillion or Noillirk. Static site, no server of its own.
+A daily one-on-one gauntlet of five short puzzles, starting with the day's Wordle answer and the day's Noillirk or Krillion Daily. Static site, no server of its own.
 
 ## The day
 
-- A new card starts at midnight where the player is, as Wordle and Noillirk do. Day 1 is 15 December 2026. Two players on the same date have the same card.
+- A new card starts at midnight where the player is, as Wordle and Crowdict do, so every round is open from the start. Day 1 is 15 December 2026. Two players on the same date have the same card.
 - All puzzles are baked ahead into `docs/days/N.txt`, so every player gets the same five. 365 days are baked, then they repeat.
 - One attempt per day per browser. Progress, guesses and clocks are saved after every move, so a refresh cannot undo a guess or stop a clock.
 - A player who is part way through at the reset can still reload and finish the old card for two hours.
 
 ## Rounds
 
-1. **Wordle**, always first.
-2. **Krillion** or **Noillirk**, 50/50 per day.
+1. **Five Letters**, always first. The answer is the day's Wordle answer.
+2. **Noillirk** or **Krillion Daily**, 50/50 per day.
 3. One of **Champion**, **Silhouette**, **Crafting Grid**, **Screenshot**.
 4. **Split Second**, a song clip.
 5. Tiebreaker, one of **Episode Still**, **Cast List**, **Pin Drop**, **Borders**, **Four by Four**, **Equation**, **In Order**.
 
 Rounds 3 and 5 never repeat the previous day's type. The names of rounds 3 to 5 stay hidden until you reach them. Media loads before the clock starts.
 
-### Official rounds
+### Round 1
 
-Wordle, Krillion and Noillirk do not allow other sites to show or score their puzzles, so rounds 1 and 2 are played on their own sites.
+- `docs/lists/wordle.txt` holds the answers for yesterday to three days ahead. A GitHub Action refreshes it daily. Every copy of the game reads it from the live site.
 
-- A button opens the official puzzle in a new tab. The player pastes the result they copied there, or types its first line.
-- The puzzle number in the result must be the card's: on day N, Wordle 2004 + N, Krillion 152 + N, Noillirk 61 + N. Unlimited, themed and other modes are refused.
-- These rounds have no clock and count as zero time.
-- Krillion changes at midnight in New York. Until that day's puzzle opens, round 2 shows its opening time and rounds 3 to 5 can be played first. After it closes, the button opens Krillion's archive.
-- Noillirk is noillirk.com (becoming Crowdict), in Crowd mode on the Tabletop stage, whose result has a score out of 100.
-- "Skip this round", pressed twice, scores 0.
+### Round 2
+
+- Both dailies are from Crowdict, the new name of Noillirk, and run inside the page in a frame: Noillirk is its embeddable Sky Climb (common answers win), Krillion Daily its rare-answer daily. krillion.io does not allow other sites to frame it, so it is not used.
+- The frame cannot report a score, so the player types the points it shows, 0 to 2,500.
+- It has no clock and counts as zero time.
+- A card finished after midnight no longer shows the frame, because Crowdict has moved on, but still takes the points.
 
 ## Scoring
 
@@ -37,9 +37,8 @@ Each round is worth 0 to 100.
 | Round | Score |
 | --- | --- |
 | Guessing rounds | First try 100, last try 30, even steps between, 0 if missed |
-| Tries | Wordle 6, Champion 8, Silhouette 6, Crafting Grid 8, Screenshot 6, Split Second 7, Episode Still 6, Cast List one per name plus one, Borders 6, Equation 6 |
-| Krillion | Its score out of 700, divided by 7 |
-| Noillirk | Its score out of 100 |
+| Tries | Five Letters 6, Champion 8, Silhouette 6, Crafting Grid 8, Screenshot 6, Split Second 7, Episode Still 6, Cast List one per name plus one, Borders 6, Equation 6 |
+| Noillirk, Krillion Daily | Points out of 2,500, as a percentage |
 | Pin Drop | `100 * exp(-km / 2000)` |
 | Four by Four | 100 minus 10 per mistake. Out after 4 mistakes, then 15 per group found |
 | In Order | Share of the 21 pairs in the right order, scaled so a coin toss is 0 |
@@ -59,7 +58,7 @@ Split Second plays 0.1, 0.5, 1, 2, 4, 8, then 15 seconds.
 
 | Key | Action |
 | --- | --- |
-| Letters, digits, `+ - * / =` | Type in Equation |
+| Letters, digits, `+ - * / =` | Type in Five Letters and Equation |
 | Enter | Submit, choose the highlighted name, or press the next button |
 | Backspace | Delete |
 | Up, Down | Move through suggestions |
@@ -72,4 +71,4 @@ Split Second plays 0.1, 0.5, 1, 2, 4, 8, then 15 seconds.
 
 ## Not protected
 
-Everything is in the browser, so a determined player can read answers from the files or clear storage to play again. A pasted result can be edited by hand. Day files are scrambled only so answers are not visible at a glance.
+Everything is in the browser, so a determined player can read answers from the files or clear storage to play again. The points for round 2 are taken on trust. Day files are scrambled only so answers are not visible at a glance.
