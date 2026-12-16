@@ -9,7 +9,7 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: node tools/fetch-words.mjs
       - run: |
           git add docs/lists/wordle.txt
