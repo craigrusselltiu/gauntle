@@ -9,6 +9,23 @@ A daily one-on-one gauntlet of five short puzzles, starting with the day's Wordl
 - One attempt per day per browser. Progress, guesses and clocks are saved after every move, so a refresh cannot undo a guess or stop a clock.
 - A player who is part way through at the reset can still reload and finish the old card for two hours.
 
+## The line
+
+Red is you, blue is your rival, and a slanted line runs between you on every screen. It is how the game shows a score.
+
+- Each round is a band. Your side lights up when you finish the round, and your rival's when they do.
+- Once both have finished, the loser's side goes dark and the line moves towards the loser by the margin.
+- With no rival, the line shows your own score out of 100.
+- The line across the names at the top moves with the final result.
+
+## Screens
+
+- **Home** is the day's poster: both names, the five bands with the start button in the next one, and the result when the card is done. Below it are the duel, your record and the rules.
+- **Slate**: each round opens on its name and rule while its media loads. The clock starts when you press the button. Rounds 3 to 5 are first named here.
+- **Round**: the top bar has the five rounds, who took each one, the clock and, on wide screens, what your rival is doing now.
+- Light and dark themes follow the device.
+- Your record is your day streak, cards finished, average, best total and the last fourteen days. It is kept in the browser. Today's unfinished card does not break a streak.
+
 ## Rounds
 
 1. **Five Letters**, always first. The answer is the day's Wordle answer.
@@ -17,7 +34,7 @@ A daily one-on-one gauntlet of five short puzzles, starting with the day's Wordl
 4. **Split Second**, a song clip.
 5. Tiebreaker, one of **Episode Still**, **Cast List**, **Pin Drop**, **Borders**, **Four by Four**, **Equation**, **In Order**.
 
-Rounds 3 and 5 never repeat the previous day's type. The names of rounds 3 to 5 stay hidden until you reach them. Media loads before the clock starts.
+Rounds 3 and 5 never repeat the previous day's type. The names of rounds 3 to 5 stay hidden until you reach them.
 
 ### Round 1
 
@@ -26,7 +43,8 @@ Rounds 3 and 5 never repeat the previous day's type. The names of rounds 3 to 5 
 ### Round 2
 
 - Both dailies are from Crowdict, the new name of Noillirk, and run inside the page in a frame: Noillirk is its embeddable Sky Climb (common answers win), Krillion Daily its rare-answer daily. krillion.io does not allow other sites to frame it, so it is not used.
-- The frame cannot report a score, so the player types the points it shows, 0 to 2,500.
+- The frame fills the window with the points box fixed below it. It cannot report a score, so the player types the points it shows, 0 to 2,500.
+- Crowdict's Krillion page offers other games too. The one that counts is today's Rare game.
 - It has no clock and counts as zero time.
 - A card finished after midnight no longer shows the frame, because Crowdict has moved on, but still takes the points.
 
@@ -48,11 +66,11 @@ Split Second plays 0.1, 0.5, 1, 2, 4, 8, then 15 seconds.
 ## Duels
 
 - "Challenge a rival" makes a link, `#vs=<ten character code>`. The first two players to join hold the duel; a third is told it is full.
-- The duel carries on every day, keeps a running series, and shows how yesterday ended. A player can hold several duels.
+- The duel carries on every day, keeps a running series, and shows who won each of the last fourteen days. A player can hold several duels. Leaving one takes two presses.
 - The higher score wins a round; equal scores draw it. Most rounds won wins the day, then total points, then total time.
 - You see which round your rival is on, but a round's score only once you have finished that round.
 - Each player publishes one note per duel per day to public Nostr relays (kind 30078, replaceable), encrypted with a key derived from the duel code. Nothing else leaves the browser.
-- Results can also be copied as text.
+- Results can be shared as text or as a picture. Neither gives away an answer. Phones open the share sheet, computers copy, and the picture is saved as a file where copying is blocked.
 
 ## Keyboard
 

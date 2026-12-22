@@ -4,6 +4,10 @@ The day's Wordle answer, the day's Noillirk or Krillion Daily, and three more pu
 
 **Play:** https://craigrusselltiu.github.io/gauntle/
 
+Version 1.3.0
+
+![Gauntle](docs/img/card.png)
+
 ## How it works
 
 1. The day's Wordle answer, on Gauntle's own board.
@@ -12,11 +16,11 @@ The day's Wordle answer, the day's Noillirk or Krillion Daily, and three more pu
 4. A song, starting from a tenth of a second.
 5. A tiebreaker: a TV still, a film's cast, a street view, a country outline, word groups, an equation or a timeline.
 
-Each round scores 0 to 100. The higher score takes the round, and most rounds takes the day. A new card starts at midnight where you are.
+Each round scores 0 to 100. The higher score takes the round, and most rounds takes the day. The line between red and blue moves to show who is ahead. A new card starts at midnight where you are.
 
-Round 2 runs inside the page, but Crowdict cannot pass the score on, so you enter the points it shows you.
+Round 2 runs inside the page, but Crowdict cannot pass the score on, so you enter the points it shows you in the box under the game.
 
-To duel, press **Challenge a rival** and send the link. It works every day from then on and keeps the series score. Each player should stick to one browser, because that is where the seat in the duel is kept.
+To duel, press **Challenge a rival** and send the link. It works every day from then on and keeps the series score. **Share result** and **Share as picture** send how it went without giving away answers. Each player should stick to one browser, because that is where the seat in the duel is kept.
 
 The full rules are in [SPEC.md](SPEC.md).
 

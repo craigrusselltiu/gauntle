@@ -115,13 +115,25 @@ export async function copy(text) {
   box.remove();
   return ok;
 }
-export const copyButton = (label, text, cls = "solid") => {
+export async function copyImage(blob) {
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); return true; } catch { return false; }
+}
+export const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
+// A button that says what happened for a moment. `run` returns that word.
+export const sayButton = (label, run, cls = "solid") => {
   const b = h(`button.${cls}`, { type: "button", onclick: async () => {
-    b.textContent = await copy(text()) ? "Copied" : "Could not copy";
+    const said = await run();
+    if (!said) return;
+    b.textContent = said;
     setTimeout(() => { b.textContent = label; }, 1600);
   } }, label);
   return b;
 };
+// Sends text through the share sheet on a phone, and copies it on a computer.
+export const sendButton = (label, text, cls) => sayButton(label, async () => {
+  if (touch && navigator.share) try { await navigator.share({ text: text() }); return "Sent"; } catch (e) { if (e.name === "AbortError") return ""; }
+  return await copy(text()) ? "Copied" : "Could not copy";
+}, cls);
 
 const R = Math.PI / 180;
 export function km([a, b], [c, d]) {

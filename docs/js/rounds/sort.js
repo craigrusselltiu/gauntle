@@ -12,7 +12,7 @@ export const grid = {
     const row = h("div.row", send, clear);
     let picked = [];
     root.append(solved, tiles, note, row, lives);
-    const band = (g, missed) => h(`div.band${missed ? ".missed" : ""}`, h("strong", p.g[g].t), h("span", p.g[g].w.join(", ")));
+    const band = (g, missed) => h(`div.group${missed ? ".missed" : ""}`, h("strong", p.g[g].t), h("span", p.g[g].w.join(", ")));
     const buttons = p.w.map((w) => h("button", { type: "button", style: `--fit:${Math.min(1, 8 / Math.max(...w.split(" ").map((x) => x.length)))}`, onclick: () => {
       note.textContent = "";
       if (picked.includes(w)) picked = picked.filter((x) => x !== w);

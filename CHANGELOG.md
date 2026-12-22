@@ -2,6 +2,32 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## v1.3.0 - 2026-12-23
+
+### Added
+
+- Your record: day streak, cards, average, best and the last fourteen days.
+- Duel history: who won each of the last fourteen days.
+- Share a result as a picture. On phones, results and duel links open the share sheet.
+- A dark theme that follows the device.
+- A preview picture when a link is sent, and icons for adding Gauntle to a home screen.
+
+### Changed
+
+- New design built on one line between red and blue, which moves with every score. It moves live when your rival finishes a round.
+- Each round opens on a full-screen slate with its rule, and the top bar shows who took each round and what your rival is doing.
+- The round 2 game fills the window, with the points box always in view. Its rule now says which Krillion game counts.
+- On phones, name suggestions open above the box, away from the keyboard.
+- Leaving a duel takes two presses.
+
+### Fixed
+
+- A picked tile in Four by Four was hard to read under the pointer or finger.
+- Names in Cyrillic, Japanese and other wide scripts ran off the page.
+- A press on the next-round button could be lost when a rival's update arrived.
+- Sharing a result could invite people to a duel that was already full.
+- Screen readers now hear the result of a round.
+
 ## v1.2.0 - 2026-12-16
 
 ### Changed

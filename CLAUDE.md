@@ -3,6 +3,9 @@
 Static game in `docs/` (served by GitHub Pages), no build step and no dependencies. Rules are in SPEC.md.
 
 - `docs/js/app.js` runs the two screens (home, round) and saves progress. Each round in `docs/js/rounds/` exports `{ name, rule, reveal(p), warm?(p), start?(), play(root, p, ctx) }`. `ctx.moves` is the saved move list; `play` must replay it, add to it only with `ctx.move()`, and call `ctx.finish(score)` once.
+- The red and blue line is one CSS class, `.band`: set `--lead` (-1 to 1) and the classes `left` and `right` for lit sides, through `push()` or `settle()` in `app.js`. `poster.js` draws the same thing on a canvas.
+- The arena element has the round's key (`sum`, `show`, `grid`...) as a class, so never use those names for anything else in `style.css`.
+- `docs/js/history.js` reads saved cards for the record and the duel series.
 - Round 1 uses the real daily Wordle answer: `tools/fetch-words.mjs` writes `docs/lists/wordle.txt`, run daily by `.github/workflows/words.yml`. `docs/lists/words.json` (accepted guesses) is kept by hand.
 - Round 2 (`rounds/crowdict.js`) frames Crowdict's dailies and the player types the points. krillion.io blocks framing: do not copy its prompts or call its API. In day files `wordle`, `krillion` and `noillirk` name the rounds.
 - A card is five slots and a duel note may hold null for an unfinished one, so never treat its length as progress.
