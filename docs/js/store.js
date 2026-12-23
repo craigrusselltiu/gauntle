@@ -4,10 +4,10 @@ let disk = null;
 try { disk = window.localStorage; disk.getItem("gauntle"); } catch { disk = null; }
 
 export function load(key, fallback) {
-  try { return JSON.parse((disk ? disk.getItem(`gauntle:${key}`) : memory[key]) ?? "null") ?? fallback; } catch { return fallback; }
+  try { return JSON.parse(memory[key] ?? disk?.getItem(`gauntle:${key}`) ?? "null") ?? fallback; } catch { return fallback; }
 }
 export function save(key, value) {
   const text = JSON.stringify(value);
-  if (disk) try { return disk.setItem(`gauntle:${key}`, text); } catch { /* full: keep it for this visit */ }
+  if (disk) try { disk.setItem(`gauntle:${key}`, text); delete memory[key]; return; } catch { /* full: keep it for this visit */ }
   memory[key] = text;
 }

@@ -67,7 +67,7 @@ export function look(box, url) {
       note.remove();
       draw();
     };
-    img.onerror = () => note.replaceChildren("The view did not load. ", h("button.plain", { type: "button", onclick: load }, "Retry"));
+    img.onerror = () => note.replaceChildren("The view did not load. ", h("button.quiet", { type: "button", onclick: load }, "Retry"));
     img.src = url;
   };
   load();

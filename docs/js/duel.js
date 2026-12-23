@@ -3,6 +3,8 @@
 // the key, so a relay only ever sees noise.
 import { schnorr, etc } from "../vendor/secp256k1.js";
 import { load, save } from "./store.js";
+import { clean } from "./arms.js";
+import { dayNumber } from "./schedule.js";
 
 const RELAYS = ["wss://relay.damus.io", "wss://nos.lol", "wss://relay.primal.net", "wss://nostr.mom"];
 const KIND = 30078;
@@ -16,7 +18,7 @@ let me = load("key");
 if (!me) { me = hex(crypto.getRandomValues(new Uint8Array(32))); save("key", me); }
 const secret = etc.hexToBytes(me), pubkey = hex(schnorr.getPublicKey(secret));
 
-// Each room: { code, joined, rival: { pk, name, joined }, days: { [day]: { rounds, on } }, full }.
+// Each room: { code, joined, rival: { pk, name, arms, joined }, days: { [day]: { rounds, on } }, full }.
 let rooms = load("rooms", []);
 const live = {}; // code -> { id, key, people: { pk: { name, joined } } }
 const sockets = new Map();
@@ -53,7 +55,7 @@ export function leave(code) {
   subscribe();
 }
 
-// `state` lists what to tell the rival, one { name, day, rounds: [[score, ms] or null], on } per day. It is passed
+// `state` lists what to tell the rival, one { name, arms, day, rounds: [[score, ms, log] or null], on } per day. It is passed
 // true when a connection has just opened.
 export function begin(state, onchange) {
   current = state; changed = onchange;
@@ -99,7 +101,7 @@ export async function publish(only) {
     if (room.full) continue;
     const { id, key } = await open(room);
     const iv = crypto.getRandomValues(new Uint8Array(12));
-    const body = utf.encode(JSON.stringify({ n: now.name, j: room.joined, d: now.day, r: now.rounds, on: now.on }));
+    const body = utf.encode(JSON.stringify({ n: now.name, a: now.arms, j: room.joined, d: now.day, r: now.rounds, on: now.on }));
     const sealed = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, body));
     // Relays keep only the newest note, so a later one must carry a later second.
     stamp = Math.max(stamp + 1, Math.floor(Date.now() / 1000));
@@ -111,6 +113,8 @@ export async function publish(only) {
   }
 }
 
+// What the rival played, one [ms, text, marks] per try. It comes from outside, so it is cut to size.
+const play = (log) => (Array.isArray(log) ? log : []).slice(0, 12).map((l) => [whole(l?.[0], 864e5), String(l?.[1] ?? "").slice(0, 80), String(l?.[2] ?? "").replace(/[^gnms]/g, "").slice(0, 8)]);
 const whole = (v, max) => Math.max(0, Math.min(max, Math.round(+v) || 0));
 async function receive(event) {
   if (!event || event.pubkey === pubkey) return;
@@ -123,11 +127,13 @@ async function receive(event) {
     const [iv, sealed] = event.content.split(".").map(unb64);
     note = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, sealed)));
   } catch { return; }
+  const day = whole(note.d, 1e6);
+  if (day > dayNumber() + 2) return;
   const who = people[event.pubkey] ||= { joined: +note.j, days: {}, at: 0 };
-  if (event.created_at >= who.at) { who.at = event.created_at; who.name = String(note.n).slice(0, 16); }
-  const day = whole(note.d, 1e6), old = who.days[day];
+  if (event.created_at >= who.at) { who.at = event.created_at; who.name = String(note.n).slice(0, 16); who.arms = clean(note.a, who.name); }
+  const old = who.days[day];
   if (!old || event.created_at >= old.at) {
-    who.days[day] = { at: event.created_at, on: whole(note.on, 5), rounds: (Array.isArray(note.r) ? note.r : []).slice(0, 5).map((r) => r && [whole(r[0], 100), whole(r[1], 864e5)]) };
+    who.days[day] = { at: event.created_at, on: whole(note.on, 5), rounds: (Array.isArray(note.r) ? note.r : []).slice(0, 5).map((r) => r && [Math.round(100 * Math.max(0, Math.min(100, +r[0] || 0))) / 100, whole(r[1], 864e5), day > dayNumber() - 3 ? play(r[2]) : []]) };
   }
   // The first two to arrive hold the seats. Notes come in any order, so this is worked out afresh.
   const others = Object.entries(people).sort((a, b) => a[1].joined - b[1].joined), [pk, first] = others[0];
@@ -135,7 +141,8 @@ async function receive(event) {
   if (room.full) { room.rival = null; room.days = {}; }
   else if (room.rival?.pk !== pk && !(room.rival?.joined <= first.joined)) { room.rival = { pk, joined: first.joined }; room.days = {}; }
   const seat = people[room.rival?.pk];
-  if (seat) { room.rival.name = seat.name; Object.assign(room.days, seat.days); }
+  if (seat) { room.rival.name = seat.name; room.rival.arms = seat.arms; Object.assign(room.days, seat.days); }
+  for (const d in room.days) if (d < dayNumber() - 3) for (const r of room.days[d].rounds) r?.splice(2);
   keep();
   changed();
 }

@@ -1,12 +1,8 @@
 // Split Second: name the song from a clip that starts at a tenth of a second.
-import { h, list, picker, tryScore } from "../ui.js";
+import { h, ladder, list, picker, tryScore } from "../ui.js";
+import { audio, wake } from "../sound.js";
 
 const STAGES = [0.1, 0.5, 1, 2, 4, 8, 15];
-let audio;
-// Called from a click, because browsers only let a click turn sound on. iPhones mute web audio with the
-// silent switch unless the page says it is a player.
-const wake = () => { if (navigator.audioSession) navigator.audioSession.type = "playback"; audio ||= new AudioContext(); audio.resume(); };
-
 const clips = {};
 async function fetchClip(p) {
   const get = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`clip: ${r.status}`); return r.arrayBuffer(); };
@@ -19,44 +15,51 @@ async function fetchClip(p) {
 const clip = (p) => clips[p.id] ||= fetchClip(p).catch((e) => { delete clips[p.id]; throw e; });
 
 export const song = {
-  name: "Split Second",
-  rule: "Name the song in seven tries. The first clip lasts a tenth of a second, and every wrong guess or skip makes it longer: 0.5, 1, 2, 4, 8, then 15 seconds. Turn your sound on.",
+  name: "Split Second", tries: () => STAGES.length,
+  rule: "Name the song in seven tries. The first clip lasts a tenth of a second, and every miss or skip makes it longer. Turn your sound on.",
   reveal: (p) => p.a,
   warm: (p) => [clip(p), list("songs")],
   start: wake,
   async play(root, p, ctx) {
     const names = await list("songs");
     let buffer, source, frame, over = false;
-    const fill = h("i"), note = h("p.note", { role: "status" }), length = h("p.length", { role: "status" });
+    const fill = h("i"), note = h("p.note", { role: "status" });
     const button = h("button.disc", { type: "button", disabled: true, onclick: () => buffer ? toggle() : ready() }, "Loading");
-    const bar = h("div.bar", STAGES.slice(0, -1).map((s) => h("span", { style: `left:${s / 15 * 100}%` })), fill);
-    const log = h("ul.guesses");
-    const form = picker({ names, placeholder: "Type a song or artist", onpick: (n) => { ctx.move(n); step(); }, onskip: () => { ctx.move(null); step(); } });
-    root.append(h("div.deck", button, h("div.grow", bar, length)), note, form, log);
+    const bar = h("div.reel", { "aria-hidden": "true" }, STAGES.map((s, i) => h("span", { style: `flex:${s - (STAGES[i - 1] || 0) + 0.9}` })), fill), after = h("div.sleeve", { hidden: true });
+    const log = ladder(STAGES.length, STAGES.map((s) => `${s} ${s === 1 ? "second" : "seconds"}`));
+    const go = (n) => { ctx.move(n, n || "Skipped", mark(n)); step(); };
+    const close = (g) => g !== p.a && g.endsWith(` - ${p.by}`), mark = (g) => !g ? "s" : g === p.a ? "g" : close(g) ? "n" : "m";
+    const form = picker({ names, placeholder: "Type a song or artist", onpick: go, onskip: () => go(null) });
+    root.append(h("div.view", h("div.deck", button, bar, note, after)), h("div.side", form, log));
 
     const limit = () => STAGES[Math.min(ctx.moves.length, STAGES.length - 1)];
+    // How far along the reel a time falls. Its short steps are drawn wider than they last, or they could not be seen.
+    const whole = 15 + 0.9 * STAGES.length, along = (s) => { const i = STAGES.findIndex((x) => s <= x), from = STAGES[i - 1] || 0; return i < 0 ? 1 : (from + 0.9 * i + (s - from) * (STAGES[i] - from + 0.9) / (STAGES[i] - from)) / whole; };
     const stop = () => {
       cancelAnimationFrame(frame);
       if (source) { source.onended = null; source.stop(); source = null; }
       fill.style.transform = "scaleX(0)";
       button.textContent = "Play";
+      button.classList.remove("on");
     };
     function toggle() {
       if (source) return stop();
-      wake();
+      const sound = wake();
       // After the round the whole preview plays.
-      const from = over ? 0 : p.start, len = Math.min(over ? 30 : limit(), buffer.duration - from), t = audio.currentTime + 0.03, gain = audio.createGain();
+      const from = over ? 0 : p.start, len = Math.min(over ? 30 : limit(), buffer.duration - from), t = sound.currentTime + 0.03, gain = sound.createGain();
       gain.gain.setValueAtTime(1, t + Math.max(0, len - 0.01));
       gain.gain.linearRampToValueAtTime(0, t + len);
-      source = audio.createBufferSource();
+      source = sound.createBufferSource();
       source.buffer = buffer;
-      source.connect(gain).connect(audio.destination);
+      source.connect(gain).connect(sound.destination);
       source.start(t, from, len);
       source.onended = stop;
       button.textContent = "Stop";
+      button.classList.add("on");
       const move = () => {
         if (!root.isConnected) return stop();
-        fill.style.transform = `scaleX(${Math.min(1, Math.max(0, audio.currentTime - t) / (over ? len : 15))})`;
+        const s = Math.max(0, sound.currentTime - t);
+        fill.style.transform = `scaleX(${over ? Math.min(1, s / len) : along(Math.min(s, len))})`;
         frame = requestAnimationFrame(move);
       };
       move();
@@ -66,8 +69,7 @@ export const song = {
       button.textContent = "Loading";
       note.textContent = "";
       try {
-        audio ||= new AudioContext();
-        buffer = await audio.decodeAudioData((await clip(p)).slice(0));
+        buffer = await audio().decodeAudioData((await clip(p)).slice(0));
         button.textContent = "Play";
       } catch {
         button.textContent = "Retry";
@@ -75,27 +77,18 @@ export const song = {
       }
       button.disabled = false;
     }
-    let seen = 0;
     function step() {
-      for (; seen < ctx.moves.length; seen++) {
-        const g = ctx.moves[seen], close = g && g !== p.a && g.endsWith(` - ${p.by}`);
-        if (g) form.use(g);
-        log.prepend(h(`li${g === p.a ? ".good" : close ? ".near" : ".miss"}`, g || "Skipped", close && h("span", "right artist")));
-      }
+      const moves = ctx.moves, won = moves.includes(p.a), now = moves.length;
+      for (const g of moves) if (g) form.use(g);
       if (source) stop();
-      const won = ctx.moves.includes(p.a), now = ctx.moves.length;
-      if (won || now >= STAGES.length) {
-        over = true;
-        form.remove();
-        length.remove();
-        bar.classList.add("open");
-        bar.style.setProperty("--open", 1);
-        log.before(h("div.credit", h("img", { src: p.art, alt: "", width: 64, height: 64 }), h("p", h("strong", p.a), h("a", { href: p.link, target: "_blank", rel: "noopener" }, "Listen on Apple Music"))));
-        return ctx.finish(won ? tryScore(now, STAGES.length) : 0);
-      }
-      bar.style.setProperty("--open", limit() / 15);
-      length.textContent = `${limit()} ${limit() === 1 ? "second" : "seconds"}. ${STAGES[now + 1] ? `Skip for ${STAGES[now + 1]}.` : "Last try."}`;
-      form.focusInput();
+      over = won || now >= STAGES.length;
+      log.show(moves.map((g) => [g || "Skipped", mark(g), g && close(g) && "Right artist"]), over);
+      [...bar.children].forEach((s, i) => s.classList.toggle("open", over || i <= now));
+      if (!over) return form.focusInput();
+      form.remove();
+      after.hidden = false;
+      after.replaceChildren(h("img", { src: p.art, alt: "", width: 72, height: 72 }), h("p", h("strong", p.a), h("a", { href: p.link, target: "_blank", rel: "noopener" }, "Listen on Apple Music")));
+      ctx.finish(won ? tryScore(now, STAGES.length) : 0);
     }
     step();
     ready();

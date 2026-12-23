@@ -18,7 +18,7 @@ const code = (g) => g.map((v) => String.fromCharCode(66 + v)).join("");
 export const craft = {
   name: "Crafting Grid",
   rule: "Find the secret Minecraft recipe in eight tries. Pick an ingredient, fill the grid, then craft. Only real recipes use up a try. Green is the right item in the right slot. Amber is in the recipe but elsewhere. Recipes are pushed to the top left before they are compared.",
-  reveal: (p) => p.a,
+  reveal: (p) => p.a, tries: () => TRIES,
   warm: () => list("recipes"),
   async play(root, p, ctx) {
     const { palette, recipes } = await list("recipes");
@@ -30,16 +30,16 @@ export const craft = {
     const slots = grid.map((_, i) => h("button.slot", { type: "button", onclick: () => { grid[i] = grid[i] === held ? -1 : held; draw(); } }));
     const items = palette.map((n, v) => h("button.slot", { type: "button", "aria-label": n, onclick: () => { held = v; draw(); } }, sprite(v)));
     const makes = h("p.makes", { role: "status" }), name = h("p.held"), past = h("div.past"), left = h("p.left");
-    const make = h("button.solid", { type: "button", onclick: () => {
+    const make = h("button.gold", { type: "button", onclick: () => {
       const g = settle(grid);
       if (ctx.moves.some((m) => alike(m, g))) { makes.textContent = "You have tried that one"; return shake(bench); }
-      ctx.move(g);
+      ctx.move(g, find(g)[0], right(g) ? "g" : "m");
       grid = Array(9).fill(-1);
       draw();
       step();
     } }, "Craft");
-    const clear = h("button.plain", { type: "button", onclick: () => { grid = Array(9).fill(-1); draw(); } }, "Clear");
-    const bench = h("div.bench", h("div", h("div.grid3", slots), makes, h("div.row", make, clear)), h("div", h("div.palette", items), name));
+    const clear = h("button.quiet", { type: "button", onclick: () => { grid = Array(9).fill(-1); draw(); } }, "Clear");
+    const bench = h("div.bench", h("div.table", h("div.grid3", slots), makes, h("div.row", make, clear)), h("div.chest", h("div.palette", items), name));
     root.append(bench, left, past);
 
     function draw() {

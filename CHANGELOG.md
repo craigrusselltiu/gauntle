@@ -2,6 +2,33 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## v2.0.0 - 2026-12-24
+
+The game rebuilt as a tournament. The puzzles, saved cards and duels carry over.
+
+### Added
+
+- A 3D tournament field with two knights. The loser of each round has a piece smashed out of their shield.
+- A champion to fight every day, played by the computer, harder from Monday to Sunday. A friend is no longer needed.
+- Both players' tries, side by side, after every round.
+- Your own shield: two colours, a pattern, an emblem and a helmet. Your rival sees it.
+- Clashes wait for you if your friend plays later, and can be watched one after another.
+- Your record against each champion.
+- Sound effects, with a switch.
+
+### Changed
+
+- A level round goes to the faster player, and is drawn only if both missed or it has no clock. Duels from before day 10 keep their results.
+- Results are shown as tries, points or distance in place of a score out of 100.
+- One card counts against the champion and all your friends, and you choose who to face.
+- Every round has a new layout with the clue on one side and your tries on the other.
+- The colours run from morning in round 1 to night in round 5, in place of the light and dark themes.
+- The shared picture shows the field.
+
+### Removed
+
+- Totals out of 500, and the line between red and blue.
+
 ## v1.3.0 - 2026-12-23
 
 ### Added

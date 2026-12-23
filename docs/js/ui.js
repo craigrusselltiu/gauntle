@@ -42,6 +42,20 @@ export const image = (src, cors) => new Promise((ok, no) => {
   img.src = src;
 });
 
+// The tries of a round as numbered steps. `labels` say what each try gives you.
+export function ladder(count, labels = []) {
+  const steps = Array.from({ length: count }, (_, i) => h("li", h("b", String(i + 1)), h("span", labels[i] || "")));
+  const el = h("ol.ladder", { "aria-label": "Your tries" }, steps);
+  // log is a list of [text, mark, note], and mark is g, n, m or s.
+  el.show = (log, over) => steps.forEach((li, i) => {
+    const l = log[i];
+    li.className = l ? l[1] : !over && i === log.length ? "now" : "";
+    if (l) li.lastChild.replaceChildren(l[0], ...(l[2] ? [h("i", l[2])] : []));
+    li.hidden = over && !l;
+  });
+  return el;
+}
+
 // A search box that only accepts names from `names`. Choosing fills the box; a second Enter or the
 // button guesses, so a slip of the finger does not cost a try.
 let pickers = 0;
@@ -51,7 +65,7 @@ export function picker({ names, also = {}, placeholder, onpick, onskip, icon }) 
   const used = new Set();
   const input = h("input", { type: "text", placeholder, autocomplete: "off", autocapitalize: "off", spellcheck: "false", role: "combobox", "aria-expanded": "false", "aria-controls": id, "aria-label": placeholder, enterkeyhint: "go" });
   const options = h("ul.options", { id, role: "listbox", hidden: true });
-  const go = h("button.solid", { type: "submit" }, "Guess");
+  const go = h("button.gold", { type: "submit" }, "Guess");
   const draw = () => {
     options.hidden = !shown.length;
     input.setAttribute("aria-expanded", String(!!shown.length));
@@ -98,7 +112,7 @@ export function picker({ names, also = {}, placeholder, onpick, onskip, icon }) 
     input.value = ""; chosen = null; shown = [];
     draw();
     onpick(n);
-  } }, h(".field", input, options), go, onskip && h("button.plain", { type: "button", onclick: onskip }, "Skip"));
+  } }, h(".field", input, options), go, onskip && h("button.quiet", { type: "button", onclick: onskip }, "Skip"));
   el.use = (n) => used.add(n);
   el.focusInput = () => { if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); };
   return el;
@@ -120,7 +134,7 @@ export async function copyImage(blob) {
 }
 export const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
 // A button that says what happened for a moment. `run` returns that word.
-export const sayButton = (label, run, cls = "solid") => {
+export const sayButton = (label, run, cls = "quiet") => {
   const b = h(`button.${cls}`, { type: "button", onclick: async () => {
     const said = await run();
     if (!said) return;

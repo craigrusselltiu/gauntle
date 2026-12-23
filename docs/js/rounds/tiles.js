@@ -1,5 +1,6 @@
 // Letter-tile rounds: Five Letters and Equation share one board, keyboard and colouring.
 import { h, list, shake, tryScore } from "../ui.js";
+import { play as sound } from "../sound.js";
 
 const WORDS = { good: "correct", near: "wrong place", miss: "not in it" };
 
@@ -53,16 +54,17 @@ function board({ root, answer, keys, valid, invalid, short, ctx, show = (c) => c
       if (bad) { note.textContent = bad; return shake(rows[ctx.moves.length]); }
       const guess = typed;
       typed = "";
-      ctx.move(guess);
+      ctx.move(guess, [...guess].map(show).join(""), marks(guess, answer).map((m) => m[0]).join(""));
       paint(guess, ctx.moves.length - 1);
       return check();
-    } else if (buttons[k] && typed.length < n) typed += k;
+    } else if (buttons[k] && typed.length < n) { typed += k; sound("key"); }
     draw();
   }
   function onkey(e) {
     if (!root.isConnected) return document.removeEventListener("keydown", onkey);
-    if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === "INPUT") return;
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k === "Enter" && e.target.closest?.("button:not(.key)")) return;
     if (k === "Enter" || k === "Backspace" || buttons[k]) { e.preventDefault(); press(k); }
   }
   document.addEventListener("keydown", onkey);
@@ -73,7 +75,7 @@ function board({ root, answer, keys, valid, invalid, short, ctx, show = (c) => c
 export const word = {
   name: "Five Letters",
   rule: "Find today's Wordle answer in six tries. Green is the right letter in the right place. Amber is in the word but elsewhere.",
-  reveal: (p) => p.a.toUpperCase(),
+  reveal: (p) => p.a.toUpperCase(), tries: () => 6,
   warm: () => list("words"),
   async play(root, p, ctx) {
     const known = new Set((await list("words")).match(/.{5}/g));
@@ -98,6 +100,6 @@ const sign = (c) => ({ "*": "×", "/": "÷", "-": "−" })[c] || c;
 export const sum = {
   name: "Equation",
   rule: "Find the hidden calculation in six tries. It is eight characters long with the equals sign, and every guess must be true. Multiply and divide come before add and subtract.",
-  reveal: (p) => [...p.a].map(sign).join(""),
+  reveal: (p) => [...p.a].map(sign).join(""), tries: () => 6,
   play: (root, p, ctx) => board({ root, ctx, answer: p.a, keys: ["1234567890", "+-*/="], valid: balanced, invalid: "It must be true, with one plain number after the equals sign", short: "Use all eight characters", show: sign }),
 };
